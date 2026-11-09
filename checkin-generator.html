@@ -11,12 +11,15 @@
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-dark-180.png">
 <meta name="theme-color" content="#B5541A">
 <title>Check-in &amp; Check-out Generator — Agilistic · Manuel Müller</title>
-<meta name="description" content="Interaktives Moderations-Tool mit 130 Check-in und Check-out Fragen für Retrospektiven, Daily Standups und Workshops — von Agilistic.">
+<meta name="description" content="Interaktives Moderations-Tool mit 159 Check-in und Check-out Fragen für Retrospektiven, Daily Standups und Workshops — von Agilistic.">
 <link rel="canonical" href="https://www.agilistic.ch/checkin-generator.html">
+<link rel="alternate" hreflang="de" href="https://www.agilistic.ch/checkin-generator.html">
+<link rel="alternate" hreflang="en" href="https://www.agilistic.ch/checkin-generator.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://www.agilistic.ch/checkin-generator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agilistic">
 <meta property="og:title" content="Check-in &amp; Check-out Generator — Agilistic">
-<meta property="og:description" content="130 kuratierte Impulsfragen für Retrospektiven, Dailys und Workshops. Filterbar nach Phase, Tiefe, Tonalität und Anlass.">
+<meta property="og:description" content="159 kuratierte Impulsfragen für Retrospektiven, Dailys und Workshops. Filterbar nach Phase, Tiefe, Tonalität und Anlass.">
 <meta property="og:url" content="https://www.agilistic.ch/checkin-generator.html">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,6 +83,20 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
 .footer-links { display: flex; gap: 1.75rem; flex-wrap: wrap; }
 .footer-green { display: flex; align-items: center; gap: 5px; }
 .footer-green::before { content: '●'; color: #5DBF6E; font-size: 7px; }
+.lang-switch { display:inline-flex; border:1px solid var(--border); border-radius:100px; padding:2px; margin-right:.25rem; }
+html.dark .lang-switch { border-color: rgba(246,243,238,0.15); }
+.lang-switch button { font-size:11px; font-weight:600; letter-spacing:.06em; padding:4px 9px; border-radius:100px; color:var(--mid); background:transparent; cursor:pointer; transition: background .2s, color .2s; }
+html.dark .lang-switch button { color: rgba(246,243,238,0.6); }
+.lang-switch button[aria-pressed="true"] { background: var(--accent); color:#fff; }
+.suggest-strip { margin-top: 1.25rem; display: flex; justify-content: center; align-items: center; gap: .6rem; flex-wrap: wrap; font-size: 13px; color: var(--mid); }
+html.dark .suggest-strip { color: rgba(246,243,238,0.6); }
+.suggest-strip button { font-weight: 600; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 0; border-bottom: 1px solid rgba(181,84,26,0.3); transition: border-color .2s; }
+.suggest-strip button:hover { border-color: var(--accent); }
+.suggest-hint { font-size: 12.5px; line-height: 1.6; color: var(--mid); background: var(--surface); border-left: 3px solid var(--accent); padding: .75rem 1rem; margin-bottom: 1.25rem; }
+html.dark .suggest-hint { background: #262624; color: rgba(246,243,238,0.7); }
+.btn-outline-sm { padding: 10px 18px; border-radius: 100px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: transparent; color: var(--black); cursor: pointer; transition: border-color .2s; }
+.btn-outline-sm:hover { border-color: var(--accent); }
+html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2); }
 .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
 .custom-scrollbar::-webkit-scrollbar-thumb { background-color: rgba(61,61,58,0.3); border-radius: 9999px; }
 @media (max-width: 640px) {
@@ -137,6 +154,10 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
         </button>
 
         <!-- Dark Mode Toggle -->
+        <div class="lang-switch" role="group" aria-label="Sprache / Language">
+          <button type="button" id="langDe" onclick="setLang('de')" aria-pressed="true" lang="de">DE</button>
+          <button type="button" id="langEn" onclick="setLang('en')" aria-pressed="false" lang="en">EN</button>
+        </div>
         <button onclick="toggleDarkMode()" title="Erscheinungsbild wechseln" class="p-2 text-agilistic-muted dark:text-zinc-400 hover:text-agilistic-ink dark:hover:text-white hover:bg-agilistic-subtle dark:hover:bg-zinc-800 rounded-full transition">
           <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
         </button>
@@ -147,7 +168,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
   <section class="tool-hero">
     <div class="tool-hero-label">Check-in &amp; Check-out Generator · Facilitation Tool</div>
     <h1>Menschen. <span>Räume.</span><br>Gute Fragen.</h1>
-    <p>Kein Methoden-Theater, sondern echte Verbindung: 130 kuratierte Check-in &amp; Check-out Impulse für wirksame Retrospektiven, Dailys und Workshops.</p>
+    <p id="heroLead">Kein Methoden-Theater, sondern echte Verbindung: 159 kuratierte Check-in &amp; Check-out Impulse für wirksame Retrospektiven, Dailys und Workshops.</p>
   </section>
 
   <!-- Main Workspace Container -->
@@ -274,7 +295,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
           <div class="pt-6 border-t border-agilistic-border dark:border-zinc-800 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-4">
               <div class="text-xs font-mono text-agilistic-muted dark:text-zinc-400">
-                KARTE <span id="cardCurrentIndex" class="font-bold text-agilistic-ink dark:text-white">01</span> / <span id="cardTotalCount">130</span>
+                KARTE <span id="cardCurrentIndex" class="font-bold text-agilistic-ink dark:text-white">01</span> / <span id="cardTotalCount">159</span>
               </div>
 
               <!-- Subtle Inline Timebox Pill -->
@@ -320,6 +341,10 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
             <i data-lucide="arrow-right" class="w-5 h-5"></i>
           </button>
         </div>
+        <div class="suggest-strip">
+          <span>Kennst du eine gute Frage, die hier fehlt?</span>
+          <button type="button" onclick="openCustomModal('suggest')">Frage vorschlagen →</button>
+        </div>
       </section>
 
       <!-- LIST VIEW -->
@@ -328,7 +353,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
         <div class="flex flex-col sm:flex-row gap-3 items-center justify-between pb-4 border-b border-agilistic-border dark:border-zinc-800">
           <div class="relative w-full sm:w-80">
             <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-3 text-agilistic-muted"></i>
-            <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="130 Fragen nach Stichwort durchsuchen..." class="w-full pl-10 pr-3 py-2 text-xs rounded-xl bg-agilistic-bg dark:bg-zinc-950 border border-agilistic-border dark:border-zinc-800 text-agilistic-ink dark:text-zinc-100 focus:outline-none focus:border-agilistic-accent">
+            <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="159 Fragen nach Stichwort durchsuchen..." class="w-full pl-10 pr-3 py-2 text-xs rounded-xl bg-agilistic-bg dark:bg-zinc-950 border border-agilistic-border dark:border-zinc-800 text-agilistic-ink dark:text-zinc-100 focus:outline-none focus:border-agilistic-accent">
           </div>
           <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
             <button onclick="toggleFavFilter()" id="favOnlyBtn" class="text-xs px-3.5 py-2 rounded-xl border border-agilistic-border dark:border-zinc-800 hover:border-agilistic-accent flex items-center gap-1.5 font-semibold transition text-agilistic-ink dark:text-zinc-300">
@@ -404,7 +429,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
   <div id="customModal" onclick="if (event.target === this) closeCustomModal()" role="dialog" aria-modal="true" aria-label="Eigene Moderationsfrage ergänzen" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div class="bg-white dark:bg-zinc-900 border border-agilistic-border dark:border-zinc-800 rounded-3xl max-w-lg w-full p-7 shadow-2xl animate-pop">
       <div class="flex justify-between items-center mb-5">
-        <h3 class="font-editorial text-2xl text-agilistic-ink dark:text-white flex items-center gap-2">
+        <h3 id="customModalTitle" class="font-editorial text-2xl text-agilistic-ink dark:text-white flex items-center gap-2">
           Eigene Moderationsfrage ergänzen
         </h3>
         <button onclick="closeCustomModal()" class="text-agilistic-muted hover:text-agilistic-ink dark:hover:text-white">
@@ -412,6 +437,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
         </button>
       </div>
 
+      <p class="suggest-hint">Speichere die Frage nur für dich im Browser – oder schick sie mir als Vorschlag. Gute Vorschläge nehme ich fest ins Tool auf.</p>
       <div class="space-y-4 text-xs font-medium">
         <div>
           <label class="block mb-1.5 font-mono uppercase text-[10px] tracking-wider text-agilistic-muted dark:text-zinc-400">Fragetext</label>
@@ -446,11 +472,16 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
             <option value="team">Teamgeist & Wertschätzung</option>
           </select>
         </div>
+        <div>
+          <label for="newName" class="block mb-1.5 font-mono uppercase text-[10px] tracking-wider text-agilistic-muted dark:text-zinc-400">Dein Name (optional, nur für den Vorschlag)</label>
+          <input id="newName" type="text" autocomplete="name" class="w-full p-2.5 rounded-xl border border-agilistic-border dark:border-zinc-700 bg-agilistic-bg dark:bg-zinc-950 text-agilistic-ink dark:text-zinc-200">
+        </div>
       </div>
 
-      <div class="mt-6 flex justify-end gap-2">
+      <div class="mt-6 flex justify-end gap-2 flex-wrap">
         <button onclick="closeCustomModal()" class="px-4 py-2.5 rounded-xl text-agilistic-muted dark:text-zinc-300 font-semibold text-xs hover:bg-agilistic-subtle dark:hover:bg-zinc-800 transition">Abbrechen</button>
-        <button onclick="saveCustomQuestion()" class="px-5 py-2.5 rounded-full bg-agilistic-accent text-white font-semibold text-xs hover:bg-agilistic-accentHover transition">Im Browser speichern</button>
+        <button onclick="saveCustomQuestion()" class="btn-outline-sm">Im Browser speichern</button>
+        <button onclick="suggestQuestion()" class="px-5 py-2.5 rounded-full bg-agilistic-accent text-white font-semibold text-xs hover:bg-agilistic-accentHover transition">Agilistic vorschlagen</button>
       </div>
     </div>
   </div>
@@ -461,167 +492,81 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
     <span id="toastMessage">In Zwischenablage kopiert!</span>
   </div>
 
+  <script src="checkin-questions.js?v=2026-11-09"></script>
+  <script src="checkin-i18n.js?v=2026-11-09"></script>
   <script>
-    // --- 1. QUESTIONS DATABASE (Comprehensive Collection - 130 Questions) ---
-    const DEFAULT_QUESTIONS = [
-      // ==========================================
-      // CHECK-INS: LUSTIG & SCHMUNZELN (25 Fragen)
-      // ==========================================
-      { id: 'ci-f-1', type: 'checkin', category: 'funny', depth: 1, context: 'all', text: 'Wenn deine aktuelle Arbeitswoche ein Filmtitel wäre, welcher wäre es?' },
-      { id: 'ci-f-2', type: 'checkin', category: 'funny', depth: 1, context: 'daily', text: 'Welches Tier spiegelt dein heutiges Energielevel am besten wider: Faultier, Erdmännchen auf Espresso oder verwirrte Taube?' },
-      { id: 'ci-f-3', type: 'checkin', category: 'funny', depth: 1, context: 'all', text: 'Was ist die absurdeste oder überflüssigste Fähigkeit, die du besitzt?' },
-      { id: 'ci-f-4', type: 'checkin', category: 'funny', depth: 1, context: 'teamevent', text: 'Wenn du für den Rest deines Lebens nur noch ein einziges Gericht essen dürftest – welches wäre es?' },
-      { id: 'ci-f-5', type: 'checkin', category: 'funny', depth: 1, context: 'all', text: 'Welcher Alltagsgegenstand verdient deiner Meinung nach dringend ein Firmware-Update?' },
-      { id: 'ci-f-6', type: 'checkin', category: 'funny', depth: 2, context: 'teamevent', text: 'Was war der seltsamste Google-Suchbegriff, den du in letzter Zeit getippt hast?' },
-      { id: 'ci-f-7', type: 'checkin', category: 'funny', depth: 1, context: 'daily', text: 'Welches Emoji beschreibt deinen Gemütszustand vor dem ersten Kaffee am besten?' },
-      { id: 'ci-f-8', type: 'checkin', category: 'funny', depth: 2, context: 'teamevent', text: 'Welchen Song kannst du heimlich auswendig mitsingen, obwohl du es vor Fremden leugnen würdest?' },
-      { id: 'ci-f-9', type: 'checkin', category: 'funny', depth: 1, context: 'all', text: 'Wenn du heute eine Superkraft hättest, die völlig nutzlos, aber amüsant ist – was könntest du tun?' },
-      { id: 'ci-f-10', type: 'checkin', category: 'funny', depth: 1, context: 'daily', text: 'Welcher fiktive Charakter (Comic, Serie, Film) wäre heute deine perfekte Urlaubsvertretung?' },
-      { id: 'ci-f-11', type: 'checkin', category: 'funny', depth: 1, context: 'all', text: 'Wenn dein Schreibtischstuhl sprechen könnte: Worüber würde er sich heute bei dir beschweren?' },
-      { id: 'ci-f-12', type: 'checkin', category: 'funny', depth: 1, context: 'teamevent', text: 'Welche völlig harmlose Sache bringt dich im Alltag heimlich auf die Palme (z. B. lautes Kauen, schief hängende Bilder)?' },
-      { id: 'ci-f-13', type: 'checkin', category: 'funny', depth: 1, context: 'daily', text: 'Wenn deine Kaffeetasse heute Morgen eine Nachricht auf dem Boden für dich gehabt hätte – wie würde sie lauten?' },
-      { id: 'ci-f-14', type: 'checkin', category: 'funny', depth: 2, context: 'teamevent', text: 'Was war dein fragwürdigster Modetrend oder Haarschnitt in deiner Jugend?' },
-      { id: 'ci-f-15', type: 'checkin', category: 'funny', depth: 1, context: 'all', text: 'Bei welcher olympischen Disziplin des Büroalltags (z. B. Passwort-Schnelltippen, Kaffeebecher-Balancieren) würdest du Gold holen?' },
-      { id: 'ci-f-16', type: 'checkin', category: 'funny', depth: 1, context: 'teamevent', text: 'Wenn du ein Küchengerät wärst: Welches wärst du heute und warum (z. B. überhitzter Toaster, entspannter Kühlschrank)?' },
-      { id: 'ci-f-17', type: 'checkin', category: 'funny', depth: 2, context: 'teamevent', text: 'Welchen völlig unnötigen Kauf hast du getätigt, den du trotzdem bis heute feierst?' },
-      { id: 'ci-f-18', type: 'checkin', category: 'funny', depth: 1, context: 'all', text: 'Wenn es ein Gesetz gäbe, das alle zwingt, ein bestimmtes Hobby auszuüben – welches würdest du verordnen?' },
-      { id: 'ci-f-19', type: 'checkin', category: 'funny', depth: 1, context: 'daily', text: 'Auf einer Skala von „Frisch gebügeltes Hemd“ bis „Jogginghose seit drei Tagen“: Wie fühlt sich dein Kopf heute an?' },
-      { id: 'ci-f-20', type: 'checkin', category: 'funny', depth: 2, context: 'teamevent', text: 'Welches Missgeschick in der Küche passiert dir immer wieder, obwohl du es besser wissen müsstest?' },
-      { id: 'ci-f-21', type: 'checkin', category: 'funny', depth: 1, context: 'all', text: 'Wenn Tiere plötzlich sprechen könnten: Welche Spezies wäre wohl am unhöflichsten?' },
-      { id: 'ci-f-22', type: 'checkin', category: 'funny', depth: 1, context: 'kickoff', text: 'Wenn wir für dieses Projekt ein Maskottchen wählen müssten – welches Tier oder Fabelwesen wäre es?' },
-      { id: 'ci-f-23', type: 'checkin', category: 'funny', depth: 2, context: 'teamevent', text: 'Welches Gerücht oder welchen Mythos hast du als Kind viel zu lange für wahr gehalten?' },
-      { id: 'ci-f-24', type: 'checkin', category: 'funny', depth: 1, context: 'friday', text: 'Wenn das herannahende Wochenende ein Getränk wäre: Welches steht für dich schon kalt?' },
-      { id: 'ci-f-25', type: 'checkin', category: 'funny', depth: 1, context: 'daily', text: 'Wie viele Browser-Tabs sind bei dir gerade offen – und wie viele davon brauchst du heute wirklich?' },
 
-      // ==========================================
-      // CHECK-INS: ENERGIE & BAROMETER (18 Fragen)
-      // ==========================================
-      { id: 'ci-e-1', type: 'checkin', category: 'energy', depth: 1, context: 'daily', text: 'Wie ist deine innere Wettervorhersage für heute (z. B. sonnig mit leichten Gewitterböen)?' },
-      { id: 'ci-e-2', type: 'checkin', category: 'energy', depth: 1, context: 'daily', text: 'Auf einer Skala von 1 (Akku bei 3%) bis 10 (frisch aufgeladen auf der Powerbank): Wo stehst du?' },
-      { id: 'ci-e-3', type: 'checkin', category: 'energy', depth: 2, context: 'daily', text: 'Was brauchst du heute vom Team, um mit voller Energie durchzustarten?' },
-      { id: 'ci-e-4', type: 'checkin', category: 'energy', depth: 1, context: 'daily', text: 'Welcher Gedanke hält dich heute noch am stärksten im Autopiloten fest?' },
-      { id: 'ci-e-5', type: 'checkin', category: 'energy', depth: 2, context: 'all', text: 'Was hat dir in den letzten 24 Stunden spürbar frische Energie geschenkt?' },
-      { id: 'ci-e-6', type: 'checkin', category: 'energy', depth: 2, context: 'retro', text: 'Was saugt dir aktuell im Alltag am meisten Konzentration oder Motivation ab?' },
-      { id: 'ci-e-7', type: 'checkin', category: 'energy', depth: 1, context: 'daily', text: 'Wenn dein aktuelles Energielevel eine Geschwindigkeit wäre: Bist du auf dem Spazierweg, der Landstrasse oder der Autobahn?' },
-      { id: 'ci-e-8', type: 'checkin', category: 'energy', depth: 1, context: 'all', text: 'Welche Farbe hat deine Stimmung heute Morgen und warum?' },
-      { id: 'ci-e-9', type: 'checkin', category: 'energy', depth: 2, context: 'daily', text: 'Was müsstest du heute von deiner To-do-Liste streichen, damit dein Stresslevel sofort um 30% sinkt?' },
-      { id: 'ci-e-10', type: 'checkin', category: 'energy', depth: 1, context: 'friday', text: 'Wie viel Prozent deiner Wochen-Batterie sind am heutigen Freitag noch übrig?' },
-      { id: 'ci-e-11', type: 'checkin', category: 'energy', depth: 2, context: 'all', text: 'Gelingt es dir heute gut, im Hier und Jetzt zu sein, oder ist dein Kopf noch bei einer anderen Baustelle?' },
-      { id: 'ci-e-12', type: 'checkin', category: 'energy', depth: 3, context: 'retro', text: 'Wo merkst du gerade körperlich oder mental, dass du dir in letzter Zeit zu viel zugemutet hast?' },
-      { id: 'ci-e-13', type: 'checkin', category: 'energy', depth: 1, context: 'daily', text: 'Bist du heute eher im Modus „Sprint“, „Marathon“ oder „Gemütlicher Spaziergang“?' },
-      { id: 'ci-e-14', type: 'checkin', category: 'energy', depth: 2, context: 'kickoff', text: 'Auf einer Skala von 1 bis 10: Wie gross ist deine Vorfreude bzw. Neugier auf unser Thema heute?' },
-      { id: 'ci-e-15', type: 'checkin', category: 'energy', depth: 2, context: 'all', text: 'Welche kleine Pause oder Belohnung hast du dir für den heutigen Tag fest eingeplant?' },
-      { id: 'ci-e-16', type: 'checkin', category: 'energy', depth: 1, context: 'daily', text: 'Mit welchen drei Worten würdest du deinen bisherigen Start in den Tag beschreiben?' },
-      { id: 'ci-e-17', type: 'checkin', category: 'energy', depth: 3, context: 'retro', text: 'Was bräuchtest du aktuell, um dich bei der Arbeit wieder deutlich entspannter und sicherer zu fühlen?' },
-      { id: 'ci-e-18', type: 'checkin', category: 'energy', depth: 2, context: 'daily', text: 'Auf welche eine Aufgabe heute hast du so richtig Lust?' },
+    // --- 0. SPRACHE (DE/EN) ---
+    // Deutsch ist Standard. Englisch via ?lang=en oder Umschalter (Wahl wird gespeichert).
+    const I18N_EN = window.CHECKIN_I18N_EN || {};
+    let LANG = (function () {
+      try {
+        const p = new URLSearchParams(location.search).get('lang');
+        if (p === 'en' || p === 'de') return p;
+        const s = localStorage.getItem('agilistic_lang');
+        if (s === 'en' || s === 'de') return s;
+      } catch (e) {}
+      return 'de';
+    })();
+    function t(de) { return LANG === 'en' && I18N_EN[de] ? I18N_EN[de] : de; }
+    // Text mit Platzhaltern: tf('{n} Fragen aktiv', { n: 12 })
+    function tf(de, vars) { return t(de).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars) ? vars[k] : m); }
+    function qText(q) { return LANG === 'en' && q.en ? q.en : q.text; }
+    function quote(txt) { return LANG === 'en' ? `“${txt}”` : `«${txt}»`; }
 
-      // ==========================================
-      // CHECK-INS: KREATIV & OUT-OF-THE-BOX (18 Fragen)
-      // ==========================================
-      { id: 'ci-k-1', type: 'checkin', category: 'creative', depth: 1, context: 'kickoff', text: 'Wenn unser heutiges Meeting ein Fortbewegungsmittel wäre, worin sitzen wir gerade?' },
-      { id: 'ci-k-2', type: 'checkin', category: 'creative', depth: 2, context: 'kickoff', text: 'Wenn du eine Zeitmaschine hättest: Würdest du lieber 5 Jahre vorwärts oder rückwärts reisen?' },
-      { id: 'ci-k-3', type: 'checkin', category: 'creative', depth: 1, context: 'all', text: 'Wenn dein heutiger Tag ein Musik-Genre wäre (Jazz, Heavy Metal, Lo-Fi, Klassik): Welches läuft gerade?' },
-      { id: 'ci-k-4', type: 'checkin', category: 'creative', depth: 2, context: 'kickoff', text: 'Welches Gesetz oder welche ungeschriebene Regel der Arbeitswelt würdest du für einen Tag abschaffen?' },
-      { id: 'ci-k-5', type: 'checkin', category: 'creative', depth: 2, context: 'teamevent', text: 'Wenn du ein Buch über das aktuelle Teamkapitel schreiben würdest, wie würde der Titel lauten?' },
-      { id: 'ci-k-6', type: 'checkin', category: 'creative', depth: 1, context: 'teamevent', text: 'Wenn du morgen früh fliegen oder unsichtbar sein könntest – wofür würdest du dich entscheiden?' },
-      { id: 'ci-k-7', type: 'checkin', category: 'creative', depth: 2, context: 'kickoff', text: 'Angenommen, unser Projekt gewinnt in einem Jahr einen Preis: Was steht auf der Urkunde?' },
-      { id: 'ci-k-8', type: 'checkin', category: 'creative', depth: 1, context: 'all', text: 'Wenn du deinen Arbeitsplatz heute an jeden beliebigen Ort der Welt beamen könntest – wo würde dein Tisch stehen?' },
-      { id: 'ci-k-9', type: 'checkin', category: 'creative', depth: 2, context: 'teamevent', text: 'Mit welcher historischen oder berühmten Persönlichkeit würdest du gerne einmal zu Abend essen?' },
-      { id: 'ci-k-10', type: 'checkin', category: 'creative', depth: 1, context: 'all', text: 'Wenn du sofort ohne Übung ein Musikinstrument oder eine Fremdsprache perfekt beherrschen könntest – was wählst du?' },
-      { id: 'ci-k-11', type: 'checkin', category: 'creative', depth: 2, context: 'kickoff', text: 'Wenn wir für unser Vorhaben ein unbegrenztes Budget, aber nur 48 Stunden Zeit hätten – was würden wir zuerst tun?' },
-      { id: 'ci-k-12', type: 'checkin', category: 'creative', depth: 1, context: 'teamevent', text: 'Welche fiktive Welt aus einem Buch, Film oder Spiel würdest du am liebsten für eine Woche als Tourist besuchen?' },
-      { id: 'ci-k-13', type: 'checkin', category: 'creative', depth: 2, context: 'retro', text: 'Wenn der letzte Monat ein Kunstwerk oder Gemälde wäre: Wie sähe es aus (abstrakt, buntes Chaos, klare Linien)?' },
-      { id: 'ci-k-14', type: 'checkin', category: 'creative', depth: 1, context: 'all', text: 'Wenn du eine neue Eissorte erfinden müsstest, die nach deiner aktuellen Woche schmeckt: Wie heisst sie?' },
-      { id: 'ci-k-15', type: 'checkin', category: 'creative', depth: 2, context: 'teamevent', text: 'Welchen Beruf aus deiner Kindheitsträumerei würdest du heute gerne mal für ein Praktikum ausprobieren?' },
-      { id: 'ci-k-16', type: 'checkin', category: 'creative', depth: 3, context: 'teamevent', text: 'Wenn du deinem 18-jährigen Ich eine einzige SMS mit maximal 10 Wörtern schicken könntest: Was stünde drin?' },
-      { id: 'ci-k-17', type: 'checkin', category: 'creative', depth: 1, context: 'kickoff', text: 'Wenn unser Team eine Band wäre: Welches Instrument würdest du spielen oder welche Rolle hättest du?' },
-      { id: 'ci-k-18', type: 'checkin', category: 'creative', depth: 2, context: 'all', text: 'Welche Erfindung, die es leider noch nicht gibt, würde deinen Alltag sofort revolutionieren?' },
+    function applyStaticI18n() {
+      const root = document.body;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => (n.parentElement && !n.parentElement.closest('script,style,#cardPrompt,#questionsListContainer')) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+      });
+      let n;
+      while ((n = walker.nextNode())) {
+        if (n.__de === undefined) {
+          const key = n.nodeValue.trim();
+          if (!I18N_EN[key]) continue;
+          n.__de = n.nodeValue;
+        }
+        const key = n.__de.trim();
+        n.nodeValue = LANG === 'en' ? n.__de.replace(key, I18N_EN[key]) : n.__de;
+      }
+      root.querySelectorAll('[title],[placeholder],[aria-label],[alt]').forEach(el => {
+        ['title', 'placeholder', 'aria-label'].forEach(attr => {
+          if (!el.hasAttribute(attr)) return;
+          const store = 'de_' + attr.replace('-', '_');
+          if (el.dataset[store] === undefined) {
+            if (!I18N_EN[el.getAttribute(attr)]) return;
+            el.dataset[store] = el.getAttribute(attr);
+          }
+          el.setAttribute(attr, t(el.dataset[store]));
+        });
+      });
+      const total = DEFAULT_QUESTIONS.length;
+      const lead = document.getElementById('heroLead');
+      if (lead) lead.textContent = tf('Kein Methoden-Theater, sondern echte Verbindung: {n} kuratierte Check-in & Check-out Impulse für wirksame Retrospektiven, Dailys und Workshops.', { n: total });
+      const search = document.getElementById('searchInput');
+      if (search) search.placeholder = tf('{n} Fragen nach Stichwort durchsuchen...', { n: total });
+      document.documentElement.lang = LANG;
+      const de = document.getElementById('langDe'), en = document.getElementById('langEn');
+      if (de && en) { de.setAttribute('aria-pressed', String(LANG === 'de')); en.setAttribute('aria-pressed', String(LANG === 'en')); }
+    }
 
-      // ==========================================
-      // CHECK-INS: REFLEXION & TIEFGANG (18 Fragen)
-      // ==========================================
-      { id: 'ci-r-1', type: 'checkin', category: 'reflect', depth: 2, context: 'retro', text: 'Was war ein unerwarteter Lernmoment aus den letzten Tagen, der dir im Gedächtnis blieb?' },
-      { id: 'ci-r-2', type: 'checkin', category: 'reflect', depth: 2, context: 'daily', text: 'Auf welches konkrete Ergebnis wärst du am Ende des Tages besonders stolz?' },
-      { id: 'ci-r-3', type: 'checkin', category: 'reflect', depth: 3, context: 'retro', text: 'Was fällt dir im Moment schwerer, als du es dir oder anderen gegenüber eingestehen magst?' },
-      { id: 'ci-r-4', type: 'checkin', category: 'reflect', depth: 3, context: 'retro', text: 'Welche Sorge oder welcher Zweifel schwirrt dir heute noch im Hinterkopf herum?' },
-      { id: 'ci-r-5', type: 'checkin', category: 'reflect', depth: 2, context: 'retro', text: 'Welche Gewohnheit hat dir in letzter Zeit geholfen, fokussiert zu bleiben?' },
-      { id: 'ci-r-6', type: 'checkin', category: 'reflect', depth: 3, context: 'retro', text: 'In welcher Hinsicht wünschst du dir im Team mehr Mut oder Offenheit?' },
-      { id: 'ci-r-7', type: 'checkin', category: 'reflect', depth: 2, context: 'all', text: 'Wann warst du diese Woche so richtig im „Flow“ und hast die Zeit vergessen?' },
-      { id: 'ci-r-8', type: 'checkin', category: 'reflect', depth: 3, context: 'retro', text: 'Welchen Fehler oder Umweg aus der letzten Zeit siehst du mittlerweile als wertvolle Erfahrung?' },
-      { id: 'ci-r-9', type: 'checkin', category: 'reflect', depth: 2, context: 'kickoff', text: 'Was müsste am Ende dieses Projekts passieren, damit du rückblickend sagst: „Das hat sich voll gelohnt“?' },
-      { id: 'ci-r-10', type: 'checkin', category: 'reflect', depth: 2, context: 'friday', text: 'Worauf blickst du in dieser Arbeitswoche mit einem Lächeln zurück?' },
-      { id: 'ci-r-11', type: 'checkin', category: 'reflect', depth: 3, context: 'retro', text: 'Wo sagst du im Arbeitsalltag aktuell noch zu oft „Ja“, obwohl ein „Nein“ gesünder wäre?' },
-      { id: 'ci-r-12', type: 'checkin', category: 'reflect', depth: 2, context: 'all', text: 'Welcher Ratschlag, den du mal bekommen hast, begleitet dich bis heute?' },
-      { id: 'ci-r-13', type: 'checkin', category: 'reflect', depth: 3, context: 'retro', text: 'Welche Veränderung der letzten Monate hat dich am meisten herausgefordert?' },
-      { id: 'ci-r-14', type: 'checkin', category: 'reflect', depth: 2, context: 'daily', text: 'Wenn du heute nur eine einzige Sache wirklich exzellent erledigen könntest – welche wäre das?' },
-      { id: 'ci-r-15', type: 'checkin', category: 'reflect', depth: 3, context: 'teamevent', text: 'Was ist dir in deiner Arbeit über das reine Gehalt hinaus wirklich wichtig (Sinn, Freiheit, Miteinander)?' },
-      { id: 'ci-r-16', type: 'checkin', category: 'reflect', depth: 2, context: 'retro', text: 'Welche Routine oder welchen Prozess sollten wir hinterfragen, weil wir ihn nur noch „aus Gewohnheit“ machen?' },
-      { id: 'ci-r-17', type: 'checkin', category: 'reflect', depth: 2, context: 'kickoff', text: 'Welches Risiko sollten wir bei unserem Vorhaben bewusst im Auge behalten?' },
-      { id: 'ci-r-18', type: 'checkin', category: 'reflect', depth: 3, context: 'retro', text: 'Wann hast du dich zuletzt ausserhalb deiner Komfortzone bewegt und wie hat sich das angefühlt?' },
+    function setLang(lang) {
+      if (lang === LANG) return;
+      LANG = lang;
+      try { localStorage.setItem('agilistic_lang', lang); } catch (e) {}
+      try {
+        const url = new URL(location.href);
+        if (lang === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+        history.replaceState(null, '', url);
+      } catch (e) {}
+      applyStaticI18n();
+      renderCategoryPills();
+      setDepthFilter(state.activeDepth);
+    }
 
-      // ==========================================
-      // CHECK-INS: TEAMGEIST & WERTSCHÄTZUNG (16 Fragen)
-      // ==========================================
-      { id: 'ci-t-1', type: 'checkin', category: 'team', depth: 2, context: 'retro', text: 'Für welche kleine Geste oder Hilfe aus dem Team bist du diese Woche dankbar?' },
-      { id: 'ci-t-2', type: 'checkin', category: 'team', depth: 2, context: 'kickoff', text: 'Welche besondere Stärke bringst du heute mit an unseren gemeinsamen Tisch?' },
-      { id: 'ci-t-3', type: 'checkin', category: 'team', depth: 1, context: 'teamevent', text: 'Was verbindet uns als Team abseits von Deadlines und Projekten?' },
-      { id: 'ci-t-4', type: 'checkin', category: 'team', depth: 2, context: 'retro', text: 'Wem im Team möchtest du heute kurz Danke sagen und wofür?' },
-      { id: 'ci-t-5', type: 'checkin', category: 'team', depth: 3, context: 'retro', text: 'Wie können wir uns gegenseitig unterstützen, damit die Woche weniger stressig wird?' },
-      { id: 'ci-t-6', type: 'checkin', category: 'team', depth: 2, context: 'teamevent', text: 'Welche Eigenschaft schätzt du an der Person, die in der Teilnehmerliste (oder im Raum) rechts neben dir sitzt?' },
-      { id: 'ci-t-7', type: 'checkin', category: 'team', depth: 1, context: 'all', text: 'Was war unser bisher schönster oder lustigster gemeinsamer Moment als Team?' },
-      { id: 'ci-t-8', type: 'checkin', category: 'team', depth: 2, context: 'kickoff', text: 'Worauf können sich die anderen in diesem Projekt zu 100% bei dir verlassen?' },
-      { id: 'ci-t-9', type: 'checkin', category: 'team', depth: 3, context: 'retro', text: 'Wann hast du dich in unserem Team zuletzt so richtig gehört und verstanden gefühlt?' },
-      { id: 'ci-t-10', type: 'checkin', category: 'team', depth: 2, context: 'daily', text: 'Bei welchem Thema könntest du heute einen kurzen Sparringspartner oder ein zweites Augenpaar gebrauchen?' },
-      { id: 'ci-t-11', type: 'checkin', category: 'team', depth: 2, context: 'friday', text: 'Welchen gemeinsamen Team-Erfolg dieser Woche sollten wir nicht als selbstverständlich abtun?' },
-      { id: 'ci-t-12', type: 'checkin', category: 'team', depth: 3, context: 'retro', text: 'Was bräuchte es, damit wir im Team noch offener mit Fehlern oder Kritik umgehen können?' },
-      { id: 'ci-t-13', type: 'checkin', category: 'team', depth: 1, context: 'teamevent', text: 'Wenn ein neues Teammitglied heute bei uns starten würde: Welchen Geheimtipp über uns würdest du ihm geben?' },
-      { id: 'ci-t-14', type: 'checkin', category: 'team', depth: 2, context: 'all', text: 'Von wem im Team hast du dir in letzter Zeit eine gute Arbeitsweise oder Gewohnheit abgeschaut?' },
-      { id: 'ci-t-15', type: 'checkin', category: 'team', depth: 2, context: 'kickoff', text: 'Wie schaffen wir es heute, dass alle zu Wort kommen und wir ein richtig gutes Gespräch führen?' },
-      { id: 'ci-t-16', type: 'checkin', category: 'team', depth: 3, context: 'retro', text: 'Wo hast du das Gefühl, aktuell alleine auf weiter Flur zu kämpfen, und wünschst dir Rückendeckung?' },
-
-      // ==========================================
-      // CHECK-OUTS: ALLE KATEGORIEN (35 Fragen)
-      // ==========================================
-      { id: 'co-f-1', type: 'checkout', category: 'funny', depth: 1, context: 'friday', text: 'Was ist die erste Belohnung, die du dir nach diesem Feierabend gönnst?' },
-      { id: 'co-f-2', type: 'checkout', category: 'funny', depth: 1, context: 'all', text: 'Wenn dieses Meeting eine Bewertung auf TripAdvisor bekommen würde: Wie viele Sterne und welches Fazit?' },
-      { id: 'co-f-3', type: 'checkout', category: 'funny', depth: 1, context: 'friday', text: 'Welches Meme oder GIF beschreibt deinen Zustand nach diesem Meeting am treffendsten?' },
-      { id: 'co-f-4', type: 'checkout', category: 'funny', depth: 1, context: 'daily', text: 'Was tust du als Erstes nach diesem Call: Tab-Friedhof schliessen, Strecken oder Kaffeemaschine plündern?' },
-      { id: 'co-f-5', type: 'checkout', category: 'funny', depth: 2, context: 'friday', text: 'Auf welches Essen oder Ritual am Wochenende freust du dich heute schon wie ein kleines Kind?' },
-      { id: 'co-f-6', type: 'checkout', category: 'funny', depth: 1, context: 'all', text: 'Wenn unser heutiges Meeting ein Kinofilm gewesen wäre: Welches Genre haben wir gerade gedreht?' },
-      { id: 'co-f-7', type: 'checkout', category: 'funny', depth: 1, context: 'friday', text: 'Wie lautet dein inoffizielles Motto für das kommende Wochenende?' },
-      { id: 'co-f-8', type: 'checkout', category: 'funny', depth: 1, context: 'daily', text: 'Welcher Song läuft in deinem Kopf, während du gleich auf „Meeting verlassen“ klickst?' },
-
-      { id: 'co-r-1', type: 'checkout', category: 'reflect', depth: 2, context: 'retro', text: 'Was ist dein wichtigster persönlicher Takeaway aus unserer heutigen Runde?' },
-      { id: 'co-r-2', type: 'checkout', category: 'reflect', depth: 2, context: 'daily', text: 'Welche eine Sache wirst du heute als direkte Folge dieses Gesprächs anders anpacken?' },
-      { id: 'co-r-3', type: 'checkout', category: 'reflect', depth: 2, context: 'retro', text: 'Welche Frage ist für dich heute noch offen geblieben oder bedarf eines Nachfassens?' },
-      { id: 'co-r-4', type: 'checkout', category: 'reflect', depth: 3, context: 'retro', text: 'Was war der Moment im Meeting, an dem du innerlich gezögert oder besonders nachgedacht hast?' },
-      { id: 'co-r-5', type: 'checkout', category: 'reflect', depth: 2, context: 'friday', text: 'Welchen Erfolg aus der Arbeitswoche nimmst du mit einem guten Gefühl mit ins Wochenende?' },
-      { id: 'co-r-6', type: 'checkout', category: 'reflect', depth: 2, context: 'kickoff', text: 'Was ist für dich nach diesem Termin der wichtigste nächste kleine Schritt?' },
-      { id: 'co-r-7', type: 'checkout', category: 'reflect', depth: 2, context: 'all', text: 'Haben wir unsere Zeit heute sinnvoll genutzt – und was machen wir beim nächsten Mal noch 10% besser?' },
-      { id: 'co-r-8', type: 'checkout', category: 'reflect', depth: 3, context: 'retro', text: 'Worüber hast du heute deine Meinung geändert oder eine neue Perspektive gewonnen?' },
-      { id: 'co-r-9', type: 'checkout', category: 'reflect', depth: 2, context: 'all', text: 'Wenn jemand das heutige Meeting verpasst hat: Welchen einen Satz würdest du ihm als Zusammenfassung sagen?' },
-
-      { id: 'co-e-1', type: 'checkout', category: 'energy', depth: 1, context: 'all', text: 'Mit welchem Ein-Wort-Fazit verlässt du diesen Raum?' },
-      { id: 'co-e-2', type: 'checkout', category: 'energy', depth: 1, context: 'daily', text: 'Wie hat sich dein Energielevel im Verlauf des Meetings verändert (gestiegen, stabil, gesunken)?' },
-      { id: 'co-e-3', type: 'checkout', category: 'energy', depth: 2, context: 'retro', text: 'Was brauchst du jetzt unmittelbar nach diesem Termin, um den Kopf kurz wieder frei zu bekommen?' },
-      { id: 'co-e-4', type: 'checkout', category: 'energy', depth: 2, context: 'friday', text: 'Was lässt du heute bewusst auf der Arbeit zurück und nimmst es nicht mit in den Feierabend?' },
-      { id: 'co-e-5', type: 'checkout', category: 'energy', depth: 1, context: 'kickoff', text: 'Auf einer Skala von 1 bis 10: Wie zuversichtlich blickst du jetzt auf unsere nächsten Schritte?' },
-      { id: 'co-e-6', type: 'checkout', category: 'energy', depth: 2, context: 'all', text: 'Geht es dir nach unserer Runde besser, gleich oder gestresster als vor einer Stunde?' },
-      { id: 'co-e-7', type: 'checkout', category: 'energy', depth: 1, context: 'friday', text: 'Wie schaltest du heute Abend konkret vom Arbeitsmodus in den Freizeitmodus um?' },
-
-      { id: 'co-k-1', type: 'checkout', category: 'creative', depth: 1, context: 'all', text: 'Wenn unsere heutigen Beschlüsse eine Schlagzeile in der morgigen Zeitung wären: Wie würde sie lauten?' },
-      { id: 'co-k-2', type: 'checkout', category: 'creative', depth: 1, context: 'teamevent', text: 'Wenn du aus dem heutigen Meeting eine Postkarte verschicken müsstest: Welches Motiv wäre vorne drauf?' },
-      { id: 'co-k-3', type: 'checkout', category: 'creative', depth: 2, context: 'retro', text: 'Welches Symbol oder welcher Gegenstand beschreibt unser heutiges Ergebnis am besten?' },
-      { id: 'co-k-4', type: 'checkout', category: 'creative', depth: 1, context: 'kickoff', text: 'Wenn unser Projekt ein Schiff wäre: Wie ist die Sicht und der Wellengang nach diesem Meeting?' },
-      { id: 'co-k-5', type: 'checkout', category: 'creative', depth: 2, context: 'all', text: 'Welcher Funke oder welche kleine Idee aus diesem Gespräch hat das Potenzial, richtig gross zu werden?' },
-
-      { id: 'co-t-1', type: 'checkout', category: 'team', depth: 2, context: 'retro', text: 'Welcher Beitrag einer anderen Person hat dir heute am meisten geholfen oder eingeleuchtet?' },
-      { id: 'co-t-2', type: 'checkout', category: 'team', depth: 2, context: 'retro', text: 'Was hat heute in unserer Diskussion besonders gut und wertschätzend funktioniert?' },
-      { id: 'co-t-3', type: 'checkout', category: 'team', depth: 3, context: 'retro', text: 'Gibt es unausgesprochene Punkte oder Missverständnisse, die wir nicht ungeklärt im Raum stehen lassen sollten?' },
-      { id: 'co-t-4', type: 'checkout', category: 'team', depth: 2, context: 'kickoff', text: 'Fühlst du dich für deinen nächsten Schritt vom Team ausreichend unterstützt?' },
-      { id: 'co-t-5', type: 'checkout', category: 'team', depth: 1, context: 'friday', text: 'Was wünschst du deinen Teamkolleginnen und -kollegen für die kommenden Tage?' },
-      { id: 'co-t-6', type: 'checkout', category: 'team', depth: 2, context: 'all', text: 'Wem drückst du für eine anstehende Aufgabe in dieser Woche ganz besonders die Daumen?' }
-    ];
+    // --- 1. QUESTIONS DATABASE (ausgelagert in checkin-questions.js) ---
+    const DEFAULT_QUESTIONS = window.CHECKIN_QUESTIONS || [];
+    if (!DEFAULT_QUESTIONS.length) console.error('checkin-questions.js nicht geladen – Fragen fehlen.');
 
     const CATEGORIES = {
       funny: { label: 'Lustig & Schmunzeln', icon: 'smile' },
@@ -697,7 +642,8 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
         if (state.activeContext !== 'all' && q.context !== 'all' && q.context !== state.activeContext) return false;
         if (state.showFavoritesOnly && !state.favorites.has(q.id)) return false;
         if (state.searchQuery.trim() !== '') {
-          const matchText = q.text.toLowerCase().includes(state.searchQuery.toLowerCase());
+          const needle = state.searchQuery.toLowerCase();
+          const matchText = q.text.toLowerCase().includes(needle) || (q.en || '').toLowerCase().includes(needle);
           if (!matchText) return false;
         }
         return true;
@@ -707,7 +653,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
       const cardTotalCount = document.getElementById('cardTotalCount');
       const favCount = document.getElementById('favCount');
 
-      if (matchCounter) matchCounter.textContent = `${state.filteredQuestions.length} Fragen aktiv`;
+      if (matchCounter) matchCounter.textContent = tf('{n} Fragen aktiv', { n: state.filteredQuestions.length });
       if (cardTotalCount) cardTotalCount.textContent = String(state.filteredQuestions.length).padStart(2, '0');
       if (favCount) favCount.textContent = state.favorites.size;
 
@@ -731,19 +677,19 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
       const cardContextNote = document.getElementById('cardContextNote');
 
       if (state.filteredQuestions.length === 0) {
-        promptEl.textContent = 'Keine Fragen mit dieser Filterkombination gefunden.';
+        promptEl.textContent = t('Keine Fragen mit dieser Filterkombination gefunden.');
         promptEl.classList.add('text-agilistic-muted');
         indexEl.textContent = '00';
         phaseBadge.textContent = '–';
         categoryBadge.textContent = '–';
         depthBadge.textContent = '–';
-        cardContextNote.textContent = 'Tipp: Setze links einzelne Filter zurück, um wieder Fragen einzublenden.';
+        cardContextNote.textContent = t('Tipp: Setze links einzelne Filter zurück, um wieder Fragen einzublenden.');
         return;
       }
 
       promptEl.classList.remove('text-agilistic-muted');
       const q = state.filteredQuestions[state.currentIndex];
-      promptEl.textContent = `«${q.text}»`;
+      promptEl.textContent = quote(qText(q));
       indexEl.textContent = String(state.currentIndex + 1).padStart(2, '0');
 
       phaseBadge.textContent = q.type === 'checkin' ? 'Check-in' : 'Check-out';
@@ -754,7 +700,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
       }
 
       const cat = CATEGORIES[q.category] || { label: q.category };
-      categoryBadge.textContent = cat.label;
+      categoryBadge.textContent = t(cat.label);
 
       const depthLabels = { 1: 'Stufe 01 · Locker', 2: 'Stufe 02 · Persönlich', 3: 'Stufe 03 · Tiefgang' };
       const depthColors = {
@@ -762,7 +708,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
         2: 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
         3: 'bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
       };
-      depthBadge.textContent = depthLabels[q.depth] || 'Stufe 01';
+      depthBadge.textContent = t(depthLabels[q.depth] || 'Stufe 01 · Locker');
       depthBadge.className = `text-xs font-mono px-2.5 py-1 rounded-full ${depthColors[q.depth] || ''}`;
 
       if (state.favorites.has(q.id)) {
@@ -779,9 +725,9 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
           teamevent: 'Praxis-Kontext: Perfekt für Team-Offsites & Vertrauensaufbau',
           friday: 'Praxis-Kontext: Ideal für Freitag / Wochenabschluss'
         };
-        cardContextNote.textContent = contextNames[q.context] || '';
+        cardContextNote.textContent = t(contextNames[q.context] || '');
       } else {
-        cardContextNote.textContent = 'Praxis-Kontext: Universell einsetzbar (Framework-unabhängig)';
+        cardContextNote.textContent = t('Praxis-Kontext: Universell einsetzbar (Framework-unabhängig)');
       }
     }
 
@@ -846,9 +792,9 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
       [b1, b2, b3].forEach(b => b.classList.remove('ring-2', 'ring-agilistic-accent', 'bg-agilistic-accentSoft/40', 'dark:bg-zinc-800'));
 
       if (depth === 0) {
-        label.textContent = 'Alle Stufen';
+        label.textContent = t('Alle Stufen');
       } else {
-        label.textContent = `Stufe 0${depth} aktiv`;
+        label.textContent = tf('Stufe 0{n} aktiv', { n: depth });
         const btn = depth === 1 ? b1 : depth === 2 ? b2 : b3;
         btn.classList.add('ring-2', 'ring-agilistic-accent', 'bg-agilistic-accentSoft/40', 'dark:bg-zinc-800');
       }
@@ -861,7 +807,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
         if (state.selectedCategories.size > 1) {
           state.selectedCategories.delete(catKey);
         } else {
-          showToast('Mindestens eine Kategorie muss aktiv bleiben.');
+          showToast(t('Mindestens eine Kategorie muss aktiv bleiben.'));
           return;
         }
       } else {
@@ -885,7 +831,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
             : 'bg-agilistic-bg dark:bg-zinc-950 text-agilistic-muted dark:text-zinc-400 border-agilistic-border dark:border-zinc-800 hover:border-agilistic-ink'
         }`;
 
-        pill.innerHTML = `<i data-lucide="${info.icon}" class="w-3.5 h-3.5 ${isActive ? 'text-agilistic-accent' : ''}"></i> ${info.label}`;
+        pill.innerHTML = `<i data-lucide="${info.icon}" class="w-3.5 h-3.5 ${isActive ? 'text-agilistic-accent' : ''}"></i> ${t(info.label)}`;
         container.appendChild(pill);
       });
       safeIcons();
@@ -913,7 +859,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
       setDepthFilter(0);
       renderCategoryPills();
       applyFilters();
-      showToast('Filter auf Standard zurückgesetzt');
+      showToast(t('Filter auf Standard zurückgesetzt'));
     }
 
     // --- 6. FAVORITES & LIST VIEW ---
@@ -926,10 +872,10 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
     function toggleFavoriteId(id) {
       if (state.favorites.has(id)) {
         state.favorites.delete(id);
-        showToast('Aus Merkliste entfernt');
+        showToast(t('Aus Merkliste entfernt'));
       } else {
         state.favorites.add(id);
-        showToast('Zur Merkliste hinzugefügt');
+        showToast(t('Zur Merkliste hinzugefügt'));
       }
       saveFavorites();
       renderCurrentQuestionCard();
@@ -959,7 +905,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
       container.innerHTML = '';
 
       if (state.filteredQuestions.length === 0) {
-        container.innerHTML = `<div class="py-12 text-center text-agilistic-muted text-xs">Keine passenden Fragen gefunden.</div>`;
+        container.innerHTML = `<div class="py-12 text-center text-agilistic-muted text-xs">${t('Keine passenden Fragen gefunden.')}</div>`;
         return;
       }
 
@@ -981,21 +927,21 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
             <p class="font-editorial text-xl text-agilistic-ink dark:text-zinc-100 group-hover:text-agilistic-accent transition leading-snug" data-text></p>
           </div>
           <div class="flex items-center gap-1">
-            <button data-fav class="p-2 text-agilistic-muted hover:text-agilistic-accent rounded-lg transition" title="Merken" aria-label="Frage merken">
+            <button data-fav class="p-2 text-agilistic-muted hover:text-agilistic-accent rounded-lg transition" title="${t('Merken')}" aria-label="${t('Frage merken')}">
               <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-agilistic-accent text-agilistic-accent' : ''}"></i>
             </button>
-            <button data-copy class="p-2 text-agilistic-muted hover:text-agilistic-ink dark:hover:text-white rounded-lg transition" title="Kopieren" aria-label="Frage kopieren">
+            <button data-copy class="p-2 text-agilistic-muted hover:text-agilistic-ink dark:hover:text-white rounded-lg transition" title="${t('Kopieren')}" aria-label="${t('Frage kopieren')}">
               <i data-lucide="copy" class="w-4 h-4"></i>
             </button>
           </div>
         `;
 
         const catLabel = (CATEGORIES[q.category] && CATEGORIES[q.category].label) || q.category;
-        item.querySelector('[data-meta]').textContent = `${catLabel} · Stufe 0${q.depth}`;
-        item.querySelector('[data-text]').textContent = `«${q.text}»`;
+        item.querySelector('[data-meta]').textContent = `${t(catLabel)} · ${t('Stufe')} 0${q.depth}`;
+        item.querySelector('[data-text]').textContent = quote(qText(q));
         item.querySelector('[data-select]').addEventListener('click', () => selectQuestionFromList(idx));
         item.querySelector('[data-fav]').addEventListener('click', () => toggleFavoriteId(q.id));
-        item.querySelector('[data-copy]').addEventListener('click', () => copySpecificText(q.text));
+        item.querySelector('[data-copy]').addEventListener('click', () => copySpecificText(qText(q)));
 
         container.appendChild(item);
       });
@@ -1054,15 +1000,15 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
 
     function speakCurrentQuestion() {
       if (!('speechSynthesis' in window)) {
-        showToast('Sprachausgabe im Browser nicht verfügbar.');
+        showToast(t('Sprachausgabe im Browser nicht verfügbar.'));
         return;
       }
       if (state.filteredQuestions.length === 0) return;
-      const text = state.filteredQuestions[state.currentIndex].text;
+      const text = qText(state.filteredQuestions[state.currentIndex]);
 
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'de-CH';
+      utterance.lang = LANG === 'en' ? 'en-GB' : 'de-CH';
       utterance.rate = 0.95;
       window.speechSynthesis.speak(utterance);
     }
@@ -1095,7 +1041,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
         } else {
           pauseTimer();
           playChime();
-          showToast('Timebox abgelaufen — nächste Person!');
+          showToast(t('Timebox abgelaufen — nächste Person!'));
         }
       }, 1000);
     }
@@ -1131,7 +1077,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
     // --- 9. CLIPBOARD & UTILS ---
     function copyQuestionToClipboard() {
       if (state.filteredQuestions.length === 0) return;
-      const text = state.filteredQuestions[state.currentIndex].text;
+      const text = qText(state.filteredQuestions[state.currentIndex]);
       copySpecificText(text);
     }
 
@@ -1140,7 +1086,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
       if (navigator.clipboard && window.isSecureContext) {
         try {
           await navigator.clipboard.writeText(text);
-          showToast('Frage in Zwischenablage kopiert');
+          showToast(t('Frage in Zwischenablage kopiert'));
           return;
         } catch (err) { /* Fallback unten */ }
       }
@@ -1153,9 +1099,9 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
       tempInput.select();
       try {
         document.execCommand('copy');
-        showToast('Frage in Zwischenablage kopiert');
+        showToast(t('Frage in Zwischenablage kopiert'));
       } catch (err) {
-        showToast('Kopieren fehlgeschlagen');
+        showToast(t('Kopieren fehlgeschlagen'));
       }
       document.body.removeChild(tempInput);
     }
@@ -1174,7 +1120,9 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
     }
 
     // --- 10. MODAL / CUSTOM QUESTIONS ---
-    function openCustomModal() {
+    function openCustomModal(mode) {
+      const title = document.getElementById('customModalTitle');
+      if (title) title.textContent = t(mode === 'suggest' ? 'Frage vorschlagen' : 'Eigene Moderationsfrage ergänzen');
       document.getElementById('customModal').classList.remove('hidden');
       setTimeout(() => document.getElementById('newPrompt').focus(), 50);
     }
@@ -1184,10 +1132,32 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
       document.getElementById('newPrompt').value = '';
     }
 
+
+    // --- Fragen vorschlagen (Mail an Agilistic, kein Server noetig) ---
+    const SUGGEST_MAIL = 'info@agilistic.ch';
+    function suggestQuestion() {
+      const text = document.getElementById('newPrompt').value.trim();
+      if (!text) { showToast(t('Bitte gib einen Fragetext ein.')); return; }
+      const opt = id => { const el = document.getElementById(id); return el.options[el.selectedIndex].text; };
+      const name = (document.getElementById('newName').value || '').trim();
+      const subject = t('Fragevorschlag – Check-in Generator');
+      const body = [
+        t('Hallo Manuel'), '', t('Ich schlage folgende Frage für den Check-in Generator vor:'), '', quote(text), '',
+        `${t('Phase')}: ${opt('newType')}`, `${t('Tiefe')}: ${opt('newDepth')}`, `${t('Kategorie')}: ${opt('newCategory')}`, `${t('Anlass (optional)')}: `,
+        name ? `Name: ${name}` : '', '', t('Liebe Grüsse')
+      ].join('\n');
+      // Fallback: Text in die Zwischenablage, falls kein Mail-Programm eingerichtet ist
+      try { navigator.clipboard && navigator.clipboard.writeText(`${SUGGEST_MAIL}\n${subject}\n\n${body}`).catch(() => {}); } catch (e) {}
+      window.location.href = `mailto:${SUGGEST_MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showToast(tf('Mail öffnet sich – Text zusätzlich kopiert für {mail}', { mail: SUGGEST_MAIL }));
+      document.getElementById('newPrompt').value = '';
+      closeCustomModal();
+    }
+
     function saveCustomQuestion() {
       const text = document.getElementById('newPrompt').value.trim();
       if (!text) {
-        showToast('Bitte gib einen Fragetext ein.');
+        showToast(t('Bitte gib einen Fragetext ein.'));
         return;
       }
 
@@ -1207,7 +1177,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
       state.questions.unshift(newQ);
       saveCustomQuestionsToStorage(newQ);
       closeCustomModal();
-      showToast('Eigene Frage lokal gespeichert');
+      showToast(t('Eigene Frage lokal gespeichert'));
       applyFilters();
       state.currentIndex = 0;
       renderCurrentQuestionCard();
@@ -1233,9 +1203,9 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('JSON-Backup heruntergeladen');
+        showToast(t('JSON-Backup heruntergeladen'));
       } catch (e) {
-        showToast('Export fehlgeschlagen');
+        showToast(t('Export fehlgeschlagen'));
       }
     }
 
@@ -1250,11 +1220,11 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
         try {
           data = JSON.parse(reader.result);
         } catch (e) {
-          showToast('Datei ist kein gültiges JSON');
+          showToast(t('Datei ist kein gültiges JSON'));
           return;
         }
         if (!data || typeof data !== 'object') {
-          showToast('Backup-Datei nicht lesbar');
+          showToast(t('Backup-Datei nicht lesbar'));
           return;
         }
 
@@ -1303,19 +1273,19 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
 
         applyFilters();
         if (neueFragen === 0 && neueFavoriten === 0) {
-          showToast('Nichts Neues im Backup gefunden');
+          showToast(t('Nichts Neues im Backup gefunden'));
         } else {
-          showToast(`Importiert: ${neueFragen} Frage(n), ${neueFavoriten} Favorit(en)`);
+          showToast(tf('Importiert: {q} Frage(n), {f} Favorit(en)', { q: neueFragen, f: neueFavoriten }));
         }
       };
-      reader.onerror = () => showToast('Datei konnte nicht gelesen werden');
+      reader.onerror = () => showToast(t('Datei konnte nicht gelesen werden'));
       reader.readAsText(file);
     }
 
     function togglePresentationMode() {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {
-          showToast('Vollbild vom Browser blockiert');
+          showToast(t('Vollbild vom Browser blockiert'));
         });
       } else if (document.exitFullscreen) {
         document.exitFullscreen();
@@ -1378,6 +1348,7 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
 
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
+      applyStaticI18n();
       loadSavedData();
       renderCategoryPills();
       setTypeFilter('checkin');
@@ -1391,17 +1362,21 @@ html.dark .nav-back { color: rgba(246,243,238,0.6); }
   ============================================================
   INTEGRATIONS-NOTIZEN — Check-in & Check-out Generator
   ============================================================
-  ABLAGE      checkin-generator.html neben index.html und blog.html.
-              Bei Umbenennung canonical + og:url oben anpassen.
+  DATEIEN     Die Seite besteht aus drei Dateien, die immer
+              zusammen hochgeladen werden müssen:
+                checkin-generator.html   Seite, Design, Logik
+                checkin-questions.js     Fragenkatalog (DE + EN)
+                checkin-i18n.js          Übersetzungen der Oberfläche
+              Fehlt checkin-questions.js, bleibt das Tool leer.
+  CACHE       Nach Änderungen an einer .js-Datei die Version im
+              <script src="...?v=..."> unten erhöhen.
+  ABLAGE      Neben index.html und blog.html. Bei Umbenennung
+              canonical, hreflang und og:url oben anpassen.
   CSS         Tailwind ist vorkompiliert und inline (kein CDN).
-              Quelle der Klassen: diese Datei. Neue Tailwind-Klassen
-              wirken erst nach erneutem Build (tailwind.config.js im
-              Build-Ordner, Tailwind 3.4).
-  EXTERN      Lucide-Icons (cdnjs) und Google Fonts. Ohne Netz bleibt
-              die Seite bedienbar, Icons/Schriften fallen weg.
-  DATEN       Favoriten & eigene Fragen nur im localStorage des
-              Browsers. Export/Import als JSON (Import ergänzt).
-  FRAGEN      Dauerhaft: Eintrag im Array DEFAULT_QUESTIONS
-              (id, type, category, depth, context, text — id eindeutig).
+              Neue Tailwind-Klassen wirken erst nach erneutem Build.
+  EXTERN      Lucide-Icons (cdnjs) und Google Fonts.
+  SPRACHE     Deutsch Standard, Englisch via ?lang=en oder Umschalter.
+  DATEN       Favoriten & eigene Fragen nur im localStorage.
+  VORSCHLÄGE  «Frage vorschlagen» öffnet eine Mail an info@agilistic.ch.
   ============================================================
 -->
