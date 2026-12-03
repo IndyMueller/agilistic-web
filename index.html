@@ -4,6 +4,59 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agilistic — Agile Coaching & Transformation · Manuel Müller</title>
+<meta name="description" content="Agile Coaching, Scrum-Master-Entwicklung und Workshop-Moderation in der Schweiz. Manuel Müller, Elektroingenieur und Scrum Master seit 2013 — pragmatisch statt Framework-Dogma.">
+<link rel="canonical" href="https://www.agilistic.ch/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Agilistic">
+<meta property="og:url" content="https://www.agilistic.ch/">
+<meta property="og:title" content="Agilistic — Agile Coaching · Manuel Müller">
+<meta property="og:description" content="Agile Coaching, Scrum-Master-Entwicklung und Workshop-Moderation in der Schweiz. Manuel Müller, Elektroingenieur und Scrum Master seit 2013 — pragmatisch statt Framework-Dogma.">
+<meta property="og:image" content="https://www.agilistic.ch/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agilistic Logo — Ich helfe dort, wo es klemmt.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agilistic — Agile Coaching · Manuel Müller">
+<meta name="twitter:description" content="Agile Coaching, Scrum-Master-Entwicklung und Workshop-Moderation in der Schweiz. Manuel Müller, Elektroingenieur und Scrum Master seit 2013 — pragmatisch statt Framework-Dogma.">
+<meta name="twitter:image" content="https://www.agilistic.ch/og-image.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-light-32.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-dark-32.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-light-16.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-dark-16.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-light-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-light-180.png">
+<meta name="theme-color" content="#FAFAF7">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.agilistic.ch/#business",
+      "name": "Agilistic GmbH",
+      "url": "https://www.agilistic.ch/",
+      "logo": "https://www.agilistic.ch/favicon-light-512.png",
+      "image": "https://www.agilistic.ch/og-image.jpg",
+      "description": "Agile Coaching, Scrum-Master-Entwicklung und Workshop-Moderation in der Schweiz. Manuel Müller, Elektroingenieur und Scrum Master seit 2013 — pragmatisch statt Framework-Dogma.",
+      "email": "info@agilistic.ch",
+      "areaServed": { "@type": "Country", "name": "Schweiz" },
+      "address": { "@type": "PostalAddress", "addressCountry": "CH" },
+      "founder": { "@id": "https://www.agilistic.ch/#manuel" },
+      "knowsAbout": ["Agile Coaching", "Scrum", "LeSS", "SAFe", "Kanban", "Workshop-Moderation", "Systemisches Coaching"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.agilistic.ch/#manuel",
+      "name": "Manuel Müller",
+      "jobTitle": "Agile Coach & Scrum Master",
+      "worksFor": { "@id": "https://www.agilistic.ch/#business" },
+      "sameAs": ["https://www.linkedin.com/in/indymueller/"]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
@@ -533,57 +586,20 @@ footer {
   .community-photo { min-height: 200px; }
 }
 
-/* Google Calendar button overrides */
-.google-cal-nav .js-scheduler-button {
-  background: var(--black) !important;
-  color: var(--white) !important;
-  border-radius: 100px !important;
-  font-family: var(--font-b) !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  padding: 7px 16px !important;
-  border: none !important;
-  cursor: pointer !important;
-  transition: background .2s !important;
+/* Terminbuchung: Link auf Google-Buchungsseite, öffnet in neuem Tab */
+.cal-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: #fff; text-decoration: none;
+  border-radius: 100px; font-family: var(--font-b); font-size: 14px; font-weight: 500;
+  padding: 12px 26px; border: none; cursor: pointer;
+  transition: background .2s, transform .15s;
 }
-.google-cal-nav .js-scheduler-button:hover {
-  background: var(--accent) !important;
-}
-.google-cal-hero .js-scheduler-button,
-.google-cal-about .js-scheduler-button {
-  background: var(--black) !important;
-  color: var(--white) !important;
-  border-radius: 100px !important;
-  font-family: var(--font-b) !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  padding: 12px 26px !important;
-  border: none !important;
-  cursor: pointer !important;
-  transition: background .2s, transform .15s !important;
-  display: inline-flex !important;
-  align-items: center !important;
-}
-.google-cal-hero .js-scheduler-button:hover,
-.google-cal-about .js-scheduler-button:hover {
-  background: var(--accent) !important;
-  transform: translateY(-1px) !important;
-}
-.google-cal-cta .js-scheduler-button {
-  background: var(--accent) !important;
-  color: white !important;
-  border-radius: 100px !important;
-  font-family: var(--font-b) !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  padding: 13px 30px !important;
-  border: none !important;
-  cursor: pointer !important;
-  transition: background .2s, transform .15s !important;
-}
-.google-cal-cta .js-scheduler-button:hover {
-  background: var(--accent-dark) !important;
-  transform: translateY(-1px) !important;
+.cal-btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.cal-btn--nav { background: var(--black); font-size: 13px; padding: 7px 16px; gap: 6px; }
+.cal-btn--nav:hover { background: var(--accent); transform: none; }
+.nav-links a.cal-btn, .nav-links a.cal-btn:hover { color: #fff; }
+@media (max-width: 900px) {
+  .nav-links a.cal-btn--nav { display: inline-flex; justify-content: center; width: 100%; padding: 12px 20px; font-size: 15px; border-bottom: none; }
 }
 
 /* LinkedIn */
@@ -897,8 +913,6 @@ nav { height: 72px; }
 .intro-running .nav-logo .lg { visibility: hidden; }
 .intro-running .hero-left > *, .intro-running .hero-right, .intro-running .hero-card { animation-play-state: paused; }
 </style>
-<link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
-<script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
 <script>
 /* Logo-Intro: einmal pro Sitzung, nicht bei reduzierter Bewegung */
 try{if(!sessionStorage.getItem('lgIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-running');}}catch(e){}
@@ -912,7 +926,7 @@ try{if(!sessionStorage.getItem('lgIntro')&&!matchMedia('(prefers-reduced-motion:
   var root=document.documentElement; if(!root.classList.contains('intro-running')) return;
   var ov=document.querySelector('.lg-intro'), svg=ov.querySelector('svg'), done=false;
   try{sessionStorage.setItem('lgIntro','1');}catch(e){}
-  function finish(){ if(done) return; done=true; root.classList.remove('intro-running'); ov.remove(); }
+  function finish(){ if(done) return; done=true; root.classList.remove('intro-running'); ov.remove(); window.dispatchEvent(new Event('lgintrodone')); }
   function fly(){
     if(done||ov.classList.contains('is-flying')) return;
     var t=document.querySelector('.nav-logo .lg');
@@ -944,19 +958,7 @@ try{if(!sessionStorage.getItem('lgIntro')&&!matchMedia('(prefers-reduced-motion:
     <li><a href="#ueber">Über mich</a></li>
     <li><a href="#zertifikate">Zertifikate</a></li>
     <li><a href="checkin-generator.html">Check-in Generator</a></li>
-    <li class="google-cal-nav"><script>
-(function() {
-  var target = document.currentScript;
-  window.addEventListener('load', function() {
-    calendar.schedulingButton.load({
-      url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ33hapOSZ3KBWo9NsJXxDjXzfqUO8-K8ZQD-Nk_t5GTiktcqZ_0qfyTHF5LvCj-FHtLZX9DE5on?gv=true',
-      color: '#B5541A',
-      label: 'Termin eintragen',
-      target,
-    });
-  });
-})();
-</script></li>
+    <li class="google-cal-nav"><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ33hapOSZ3KBWo9NsJXxDjXzfqUO8-K8ZQD-Nk_t5GTiktcqZ_0qfyTHF5LvCj-FHtLZX9DE5on" target="_blank" rel="noopener" class="cal-btn cal-btn--nav">Termin eintragen <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 7h10M7 2l5 5-5 5"/></svg></a></li>
   </ul>
 </nav>
 
@@ -964,24 +966,12 @@ try{if(!sessionStorage.getItem('lgIntro')&&!matchMedia('(prefers-reduced-motion:
 <section class="hero">
   <div class="hero-left">
     <div class="eyebrow">Agile Coaching · Schweiz</div>
-    <h1>Ich helfe dort, wo es klemmt.</h1>
+    <h1>Ich helfe dort, wo es wirklich klemmt.</h1>
     <p class="hero-sub">
-      Als Agile Coach und Scrum Master begleite ich Teams, Führungsleute und Organisationen. Mein Hintergrund: Elektroingenieur, Softwareentwickler, seit 2013 Scrum Master. Agile Craftsman steht für handwerkliche Exzellenz in der agilen Arbeit. Das gilt für die Zusammenarbeit mit Menschen, wie auch technisch und methodisch.
+      Als Agile Coach und Scrum Master begleite ich Teams, Führungsleute und Organisationen. Mein Hintergrund: Elektroingenieur, Softwareentwickler, seit 2013 Scrum Master. Agile Craftsman steht für Offenheit, Ehrlichkeit und Pragmatismus. Wir kennen unsere Werkzeuge und setzen sie gezielt ein.
     </p>
     <div class="hero-actions">
-<script>
-(function() {
-  var target = document.currentScript;
-  window.addEventListener('load', function() {
-    calendar.schedulingButton.load({
-      url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ33hapOSZ3KBWo9NsJXxDjXzfqUO8-K8ZQD-Nk_t5GTiktcqZ_0qfyTHF5LvCj-FHtLZX9DE5on?gv=true',
-      color: '#B5541A',
-      label: 'Gespräch vereinbaren',
-      target,
-    });
-  });
-})();
-</script>
+<a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ33hapOSZ3KBWo9NsJXxDjXzfqUO8-K8ZQD-Nk_t5GTiktcqZ_0qfyTHF5LvCj-FHtLZX9DE5on" target="_blank" rel="noopener" class="cal-btn">Gespräch vereinbaren <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 7h10M7 2l5 5-5 5"/></svg></a>
       <a href="#leistungen" class="btn-ghost">
         Leistungen ansehen
         <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 7h10M7 2l5 5-5 5"/></svg>
@@ -993,7 +983,7 @@ try{if(!sessionStorage.getItem('lgIntro')&&!matchMedia('(prefers-reduced-motion:
         <div class="cred-label">Jahre IT</div>
       </div>
       <div class="cred">
-        <div class="cred-num">12<span>+</span></div>
+        <div class="cred-num">13<span>+</span></div>
         <div class="cred-label">Jahre Scrum Master</div>
       </div>
       <div class="cred">
@@ -1114,7 +1104,7 @@ try{if(!sessionStorage.getItem('lgIntro')&&!matchMedia('(prefers-reduced-motion:
         <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
       </div>
       <div class="service-title">Scrum Master Entwicklung</div>
-      <div class="service-text">Sind eure Scrum Master zufrieden mit ihrer Wirkung? Mit über 12 Jahren Erfahrung und breiter Ausbildung begleite ich sie auf den nächsten Level.</div>
+      <div class="service-text">Sind eure Scrum Master zufrieden mit ihrer Wirkung? Als Scrum Master seit 2013 und mit breiter Ausbildung begleite ich sie auf den nächsten Level.</div>
       <a href="#kontakt" class="service-link">Begleitung anfragen <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 7h10M7 2l5 5-5 5"/></svg></a>
     </div>
     <div class="service-card">
@@ -1159,30 +1149,18 @@ try{if(!sessionStorage.getItem('lgIntro')&&!matchMedia('(prefers-reduced-motion:
       <div class="section-label">Über mich</div>
       <h2>Erst Ingenieur, dann Software Entwickler, heute Teamentwickler.</h2>
       <p class="intro-text" style="margin-bottom: 1.75rem;">
-        Ich bin Manuel Müller — Agile Craftsman. Dipl. El. Ing. FH, MAS-ICT, seit 2013 Scrum Master und Agiler Coach. Ich sage, was ich sehe, auch wenn es unbequem ist. Das schätzen nicht alle, aber es bringt Teams weiter.
+        Ich bin Manuel Müller — Agile Craftsman, also Coach mit Ingenieurs-Handwerk statt Folien-Theorie. Dipl. El. Ing. FH, MAS-ICT, seit 2013 Scrum Master und Agiler Coach. Ich sage, was ich sehe — ruhig und direkt. Das bringt Teams weiter.
       </p>
       <ul class="about-list">
         <li>Dipl. El. Ing. FH (HSLU 2000) + MAS-ICT (HSLU 2009) — echter technischer Background</li>
-        <li>Scrum Master seit 2013 — 12 Jahre Erfahrung, von der ersten Anstellung bis zum Lead SM bei LeSS-Einführungen</li>
+        <li>Scrum Master seit 2013 — von der ersten Anstellung bis zum Lead SM bei LeSS-Einführungen</li>
         <li>Erfahrung bei CSS Versicherung, Toradex, SBB, ISC-EJPD, Noser Engineering u.v.m.</li>
         <li>Ich kann Menschen mitreissen, weil ich leidenschaftlich bin in dem, was ich tue</li>
-        <li>Ich bin authentisch und ehrlich — ich kann nicht aus meiner Haut</li>
+        <li>Ich bin authentisch und ehrlich — auch wenn es unbequem wird</li>
         <li>Moderator Agile Breakfast Luzern (SwissICT) seit 2018</li>
       </ul>
       <div style="margin-top: 2.25rem;">
-<script>
-(function() {
-  var target = document.currentScript;
-  window.addEventListener('load', function() {
-    calendar.schedulingButton.load({
-      url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ33hapOSZ3KBWo9NsJXxDjXzfqUO8-K8ZQD-Nk_t5GTiktcqZ_0qfyTHF5LvCj-FHtLZX9DE5on?gv=true',
-      color: '#B5541A',
-      label: 'Gespräch vereinbaren',
-      target,
-    });
-  });
-})();
-</script>
+<a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ33hapOSZ3KBWo9NsJXxDjXzfqUO8-K8ZQD-Nk_t5GTiktcqZ_0qfyTHF5LvCj-FHtLZX9DE5on" target="_blank" rel="noopener" class="cal-btn">Gespräch vereinbaren <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 7h10M7 2l5 5-5 5"/></svg></a>
       </div>
     </div>
   </div>
@@ -1255,7 +1233,7 @@ try{if(!sessionStorage.getItem('lgIntro')&&!matchMedia('(prefers-reduced-motion:
     <div class="community-item">
       <div class="community-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1v-6h3zM3 19a2 2 0 002 2h1v-6H3z"/></svg></div>
       <div class="community-title">Podcast-Gast</div>
-      <div class="community-text">Agile Growth Podcast (2021) &amp; Value Talks mit Ari Byland (2022)</div>
+      <div class="community-text">Agile Growth Podcast (2021) &amp; Value Talks mit Ari Byland (2022, 2026)</div>
       <div class="community-links">
         <a href="https://www.youtube.com/live/Ms-NWHi_JUI" target="_blank" class="community-link community-link--yt">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
@@ -1263,7 +1241,11 @@ try{if(!sessionStorage.getItem('lgIntro')&&!matchMedia('(prefers-reduced-motion:
         </a>
         <a href="https://open.spotify.com/episode/1TnrgkBuJpbrZhmEno7QHz" target="_blank" class="community-link community-link--sp">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-          Value Talks Podcast
+          Value Talks 2022
+        </a>
+        <a href="https://open.spotify.com/episode/2RQTfJ0lsRQlV0CV9cba51" target="_blank" rel="noopener" class="community-link community-link--sp">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          Vibe-Coding · Value Talks 2026
         </a>
       </div>
     </div>
@@ -1277,19 +1259,7 @@ try{if(!sessionStorage.getItem('lgIntro')&&!matchMedia('(prefers-reduced-motion:
   <h2>Wo klemmt es bei euch?</h2>
   <p>In einem kurzen, unverbindlichen Gespräch finden wir heraus, ob und wie ich euch helfen kann.</p>
   </div><div class="cta-actions reveal">
-<script>
-(function() {
-  var target = document.currentScript;
-  window.addEventListener('load', function() {
-    calendar.schedulingButton.load({
-      url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ33hapOSZ3KBWo9NsJXxDjXzfqUO8-K8ZQD-Nk_t5GTiktcqZ_0qfyTHF5LvCj-FHtLZX9DE5on?gv=true',
-      color: '#B5541A',
-      label: 'Gespräch vereinbaren',
-      target,
-    });
-  });
-})();
-</script>
+<a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ33hapOSZ3KBWo9NsJXxDjXzfqUO8-K8ZQD-Nk_t5GTiktcqZ_0qfyTHF5LvCj-FHtLZX9DE5on" target="_blank" rel="noopener" class="cal-btn">Gespräch vereinbaren <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 7h10M7 2l5 5-5 5"/></svg></a>
     <a href="https://www.linkedin.com/in/indymueller/" target="_blank" class="btn-linkedin-cta">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
       LinkedIn
@@ -1435,7 +1405,11 @@ try{if(!sessionStorage.getItem('lgIntro')&&!matchMedia('(prefers-reduced-motion:
     }, { threshold: 0.5 });
     
     var credRow = document.querySelector('.hero-credentials');
-    if (credRow) counterObserver.observe(credRow);
+    if (credRow) {
+      var startCount = function(){ counterObserver.observe(credRow); };
+      if (document.documentElement.classList.contains('intro-running')) window.addEventListener('lgintrodone', startCount, { once: true });
+      else startCount();
+    }
   }
 })();
 </script>
