@@ -107,6 +107,165 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
   .footer-links { gap: 1rem; }
 }
 </style>
+<style>
+/* ============================================================
+   Check-in Generator v2 — eigene Klassen (cg-*), kein Tailwind-Build nötig
+   ============================================================ */
+:root { --cg-pill: #F0ECD8; --cg-card: #FFFFFF; --cg-line: rgba(17,17,16,0.09); --cg-line-strong: rgba(17,17,16,0.14); --cg-text: #111110; --cg-soft: #3D3D3A; --cg-muted: #5F5F59; --cg-dot-off: #E4DFC9; --cg-bg: #FAFAF7; }
+html.dark { --cg-pill: #2A2925; --cg-card: #1A1A18; --cg-line: rgba(246,243,238,0.09); --cg-line-strong: rgba(246,243,238,0.18); --cg-text: #F3F1EA; --cg-soft: #D6D3CA; --cg-muted: #A3A097; --cg-dot-off: #3A3833; --cg-bg: #111110; }
+.cg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cg-muted { color: var(--cg-muted); font-size: 13px; margin: 0; }
+svg { flex: none; }
+.cg-nav-actions svg, .cg-main svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Navigation rechts */
+.cg-nav-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px 0; }
+.cg-nav-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--cg-line-strong); background: transparent; color: var(--cg-text); font: 600 13px var(--font-b); cursor: pointer; white-space: nowrap; transition: border-color .2s, background .2s; }
+.cg-nav-btn:hover { border-color: var(--accent); }
+.cg-nav-btn--dark { background: var(--black); border-color: var(--black); color: var(--white); }
+.cg-nav-btn--dark:hover { background: #2A2925; border-color: #2A2925; }
+html.dark .cg-nav-btn--dark { background: var(--white); border-color: var(--white); color: var(--black); }
+.cg-icon-btn { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--cg-line-strong); background: transparent; color: var(--cg-text); cursor: pointer; transition: border-color .2s, color .2s; }
+.cg-icon-btn:hover { border-color: var(--accent); }
+.cg-icon-btn--ghost { width: 44px; height: 44px; border-color: transparent; color: var(--cg-muted); }
+.cg-icon-btn--ghost:hover { color: var(--accent); border-color: transparent; }
+.cg-icon-btn[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--accent); }
+.cg-menu-wrap { position: relative; }
+.cg-menu { position: absolute; right: 0; top: 48px; z-index: 40; width: 280px; padding: 6px; background: var(--cg-card); border: 1px solid var(--cg-line); border-radius: 14px; box-shadow: 0 16px 40px rgba(17,17,16,0.14); display: flex; flex-direction: column; }
+.cg-menu[hidden] { display: none; }
+.cg-menu button { text-align: left; padding: 11px 12px; border: 0; background: transparent; border-radius: 8px; font: 500 14px var(--font-b); color: var(--cg-text); cursor: pointer; }
+.cg-menu button:hover, .cg-menu button:focus-visible { background: var(--cg-pill); }
+.cg-menu .cg-menu-muted { color: var(--cg-muted); }
+.cg-menu-sep { height: 1px; background: var(--cg-line); margin: 4px 8px; }
+
+/* Hauptbereich */
+.cg-main { width: 100%; max-width: 980px; margin: 0 auto; padding: 48px 24px 24px; box-sizing: border-box; color: var(--cg-text); }
+.cg-eyebrow { margin: 0 0 14px; font: 700 12px var(--font-b); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.cg-sentence { margin: 0; font-family: var(--font-d); font-weight: 400; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.55; letter-spacing: -0.02em; color: var(--cg-soft); }
+.cg-pill { display: inline-flex; align-items: center; gap: 6px; vertical-align: baseline; padding: 0 12px 0 14px; margin: 0 2px; border-radius: 999px; border: 0; background: var(--cg-pill); color: var(--cg-text); font: 700 1em/1.35 var(--font-d); letter-spacing: -0.02em; cursor: pointer; transition: background .15s, color .15s; }
+.cg-pill svg { width: .45em; height: .45em; stroke-width: 3; }
+.cg-pill:hover { background: #E8E1C6; }
+html.dark .cg-pill:hover { background: #34322D; }
+.cg-pill[aria-expanded="true"], .cg-pill[aria-expanded="true"]:hover, html.dark .cg-pill[aria-expanded="true"] { background: var(--accent); color: #FFFFFF; }
+.cg-slot-panel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding: 12px; background: var(--cg-card); border: 1px solid var(--cg-line); border-radius: 16px; }
+.cg-slot-panel[hidden] { display: none; }
+.cg-chip { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--cg-line-strong); background: var(--cg-card); color: var(--cg-text); font: 600 14px var(--font-b); cursor: pointer; transition: background .15s, border-color .15s; }
+.cg-chip:hover { border-color: var(--cg-text); }
+.cg-chip[aria-pressed="true"] { background: var(--cg-text); border-color: var(--cg-text); color: var(--cg-bg); }
+.cg-chip--done { border-color: var(--accent); color: var(--accent); }
+.cg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Karte */
+.cg-stack { position: relative; margin-top: 40px; }
+.cg-stack-back { position: absolute; border-radius: 22px; }
+.cg-stack-back--1 { inset: 10px 14px -10px 14px; background: #EDE8D3; transform: rotate(-1.6deg); }
+.cg-stack-back--2 { inset: 4px 6px -4px 6px; background: #F4F0E2; transform: rotate(1.1deg); border: 1px solid rgba(17,17,16,0.05); }
+html.dark .cg-stack-back--1 { background: #232220; } html.dark .cg-stack-back--2 { background: #1E1D1B; border-color: rgba(246,243,238,0.05); }
+.cg-card { position: relative; overflow: hidden; background: var(--cg-card); border: 1px solid var(--cg-line); border-radius: 22px; box-shadow: 0 24px 60px -24px rgba(17,17,16,0.25); padding: clamp(28px, 5vw, 56px); min-height: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px; }
+.cg-card.is-new { animation: cgDeal .35s cubic-bezier(.16,1,.3,1); }
+@keyframes cgDeal { from { transform: translateY(10px) rotate(-.6deg); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cg-card.is-new { animation: none; } }
+.cg-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--cg-muted); }
+.cg-card-phase { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.cg-depth { display: inline-flex; align-items: center; gap: 6px; }
+.cg-dots { display: inline-flex; gap: 3px; }
+.cg-dots i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--cg-dot-off); }
+.cg-dots i.on { background: var(--accent); }
+.cg-own { padding: 2px 8px; border-radius: 999px; background: var(--cg-pill); font-size: 12px; font-weight: 600; color: var(--cg-text); }
+.cg-own[hidden] { display: none; }
+.cg-card-q { margin: auto 0; font-family: var(--font-d); font-weight: 700; font-size: clamp(28px, 4.4vw, 50px); line-height: 1.12; letter-spacing: -0.035em; color: var(--cg-text); text-wrap: balance; overflow-wrap: anywhere; }
+.cg-card-q[hidden], .cg-card-empty[hidden] { display: none; }
+.cg-card-empty { margin: auto 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.cg-card-empty p { margin: 0; font: 700 28px/1.2 var(--font-d); letter-spacing: -0.03em; }
+.cg-btn-outline { height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: var(--accent); font: 600 14px var(--font-b); cursor: pointer; }
+.cg-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.cg-timer { display: flex; align-items: center; gap: 4px; }
+.cg-timer-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--cg-pill); color: var(--cg-text); font: 600 14px var(--font-b); font-variant-numeric: tabular-nums; cursor: pointer; }
+.cg-timer-btn svg { stroke: var(--accent); }
+.cg-timer-btn.is-running { background: var(--accent); color: #FFFFFF; }
+.cg-timer-btn.is-running svg { stroke: #FFFFFF; }
+.cg-timer-btn.is-done { background: var(--black); color: var(--white); }
+.cg-timer-dur { height: 44px; padding: 0 10px; border: 0; background: transparent; color: var(--cg-muted); font: 500 13px var(--font-b); cursor: pointer; }
+.cg-timer-dur:hover { color: var(--cg-text); }
+.cg-card-actions { display: flex; align-items: center; gap: 2px; }
+.cg-text-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: transparent; color: var(--cg-muted); font: 600 13px var(--font-b); cursor: pointer; }
+.cg-text-btn:hover { color: var(--accent); }
+.cg-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--cg-pill); }
+.cg-progress div { height: 100%; width: 0; background: var(--accent); transition: width .25s linear; }
+
+/* Bedienung unter der Karte */
+.cg-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 36px; }
+.cg-draw { display: inline-flex; align-items: center; gap: 12px; height: 60px; padding: 0 30px; border-radius: 999px; border: 0; background: var(--accent); color: #FFFFFF; font: 700 17px var(--font-b); cursor: pointer; box-shadow: 0 10px 24px -10px rgba(181,84,26,0.7); transition: background .2s, transform .1s; }
+.cg-draw:hover { background: var(--accent-dark); }
+.cg-draw:active { transform: scale(.98); }
+.cg-draw svg { width: 20px; height: 20px; }
+.cg-draw kbd { font: 600 11px var(--font-b); padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.18); }
+.cg-steps { display: flex; gap: 6px; }
+.cg-round-btn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--cg-line-strong); background: var(--cg-card); color: var(--cg-text); cursor: pointer; }
+.cg-round-btn:hover { border-color: var(--accent); }
+.cg-round-btn:disabled { color: var(--cg-dot-off); cursor: default; border-color: var(--cg-line); }
+.cg-pool-info { margin: 0 0 0 auto; text-align: right; font-size: 13px; color: var(--cg-muted); }
+.cg-keys { font-size: 12px; }
+@media (hover: none) { .cg-keys, .cg-draw kbd { display: none; } }
+
+/* Verlauf */
+.cg-history { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--cg-line); }
+.cg-history h2 { margin: 0 0 12px; font: 700 14px var(--font-b); }
+.cg-history-list { display: flex; flex-direction: column; gap: 6px; }
+.cg-history-list button { text-align: left; padding: 10px 14px; border: 1px solid var(--cg-line); border-radius: 12px; background: var(--cg-card); font: 400 14px var(--font-b); color: var(--cg-soft); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cg-history-list button:hover { border-color: var(--accent); }
+
+/* Liste */
+.cg-list-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.cg-list-title { margin: 0; font: 800 clamp(28px, 3.6vw, 40px)/1.1 var(--font-d); letter-spacing: -0.04em; }
+.cg-list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+.cg-search { position: relative; flex: 1 1 280px; min-width: 0; }
+.cg-search svg { position: absolute; left: 16px; top: 13px; color: var(--cg-muted); }
+.cg-search input { width: 100%; box-sizing: border-box; height: 44px; padding: 0 16px 0 44px; border-radius: 999px; border: 1px solid var(--cg-line-strong); background: var(--cg-card); font: 400 14px var(--font-b); color: var(--cg-text); }
+.cg-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cg-list-empty { margin-top: 32px; font-size: 15px; }
+.cg-list-empty[hidden] { display: none; }
+.cg-list { margin-top: 20px; border-top: 1px solid var(--cg-line); }
+.cg-row { display: flex; align-items: center; gap: 12px; padding: 16px 4px; border-bottom: 1px solid var(--cg-line); }
+.cg-row-body { flex: 1 1 auto; min-width: 0; }
+.cg-row-text { margin: 0; font-size: 16px; line-height: 1.45; color: var(--cg-text); overflow-wrap: anywhere; }
+.cg-row-meta { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--cg-muted); }
+.cg-row-meta .cg-dots i { width: 6px; height: 6px; }
+.cg-row-use { flex: none; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--cg-line-strong); background: var(--cg-card); color: var(--cg-text); font: 600 13px var(--font-b); cursor: pointer; white-space: nowrap; }
+.cg-row-use:hover { border-color: var(--accent); }
+
+.cg-lead { margin: 56px 0 0; max-width: 620px; font-size: 14px; line-height: 1.7; color: var(--cg-muted); }
+.cg-suggest { justify-content: flex-start; margin-top: 10px; }
+
+/* Focus sichtbar für Tastatur */
+.cg-main button:focus-visible, .cg-nav-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  .cg-nav-label { display: none; }
+  .cg-nav-btn { width: 40px; padding: 0; justify-content: center; }
+  .cg-main { padding: 32px 18px 16px; }
+  .cg-card { min-height: 300px; }
+  .cg-draw { width: 100%; justify-content: center; }
+  .cg-pool-info { margin: 0; text-align: left; }
+  .cg-row { flex-wrap: wrap; }
+  .cg-row-body { flex-basis: 100%; }
+}
+
+/* Präsentationsmodus (Vollbild) */
+html.cg-presenting body, html.cg-presenting .page-wrap { background: #111110; }
+html.cg-presenting .site-nav, html.cg-presenting .cg-eyebrow, html.cg-presenting .cg-sentence, html.cg-presenting .cg-slot-panel,
+html.cg-presenting .cg-history, html.cg-presenting .cg-lead, html.cg-presenting .cg-suggest, html.cg-presenting .gen-blog,
+html.cg-presenting .article-cta, html.cg-presenting .site-footer, html.cg-presenting .cg-stack-back { display: none !important; }
+html.cg-presenting .cg-main { max-width: 1280px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 4vh 5vw; }
+html.cg-presenting .cg-stack { margin-top: 0; }
+html.cg-presenting .cg-card { background: transparent; border: 0; box-shadow: none; padding: 8px 8px 24px; min-height: 60vh; --cg-text: #F3F1EA; --cg-muted: #A3A097; --cg-pill: #2A2925; --cg-dot-off: #3A3833; }
+html.cg-presenting .cg-card-q { font-size: clamp(40px, 5.6vw, 84px); }
+html.cg-presenting .cg-controls { --cg-card: #1A1A18; --cg-text: #F3F1EA; --cg-line-strong: rgba(246,243,238,0.2); --cg-muted: #A3A097; --cg-dot-off: #3A3833; }
+html.cg-presenting .cg-pool-info { color: #A3A097; }
+.cg-exit { display: none; }
+html.cg-presenting .cg-exit { display: inline-flex; position: fixed; top: 24px; right: 24px; z-index: 30; height: 44px; align-items: center; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(246,243,238,0.25); background: transparent; color: rgba(246,243,238,0.8); font: 500 14px var(--font-b); cursor: pointer; }
+</style>
 </head>
 <body class="text-agilistic-ink dark:text-zinc-100 antialiased transition-colors duration-200 selection:bg-agilistic-accent selection:text-white">
 <div class="page-wrap">
@@ -119,257 +278,148 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
       <a class="nav-back" href="blog.html">Blog</a>
     </div>
 
-      <!-- Tool Actions & Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- View Switch -->
-        <div class="bg-agilistic-subtle dark:bg-zinc-900 p-1 rounded-xl border border-agilistic-border dark:border-zinc-800 flex items-center text-xs font-semibold">
-          <button id="viewCardBtn" onclick="setViewMode('card')" class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-white dark:bg-zinc-800 shadow-sm text-agilistic-ink dark:text-white">
-            <i data-lucide="layers" class="w-3.5 h-3.5 text-agilistic-accent"></i>
-            <span class="hidden sm:inline">Karte</span>
-          </button>
-          <button id="viewListBtn" onclick="setViewMode('list')" class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 text-agilistic-muted dark:text-zinc-400 hover:text-agilistic-ink dark:hover:text-white">
-            <i data-lucide="list" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Katalog</span>
-          </button>
-        </div>
-
-        <!-- Add Custom Question Button -->
-        <button onclick="openCustomModal()" class="px-3.5 py-2 text-xs font-semibold rounded-full border border-agilistic-border dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-agilistic-accent dark:hover:border-agilistic-accent text-agilistic-ink dark:text-zinc-200 flex items-center gap-1.5 transition shadow-sm">
-          <i data-lucide="plus" class="w-3.5 h-3.5 text-agilistic-accent"></i>
-          <span class="hidden md:inline">Eigene Frage</span>
+      <!-- Tool-Steuerung -->
+      <div class="cg-nav-actions">
+        <button type="button" id="viewToggleBtn" class="cg-nav-btn" onclick="toggleView()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          <span class="cg-nav-label" id="viewToggleLabel">Alle Fragen</span>
         </button>
-
-        <!-- Backup: Export & Import -->
-        <button onclick="exportData()" title="Favoriten & eigene Fragen als JSON-Backup speichern" aria-label="Backup exportieren" class="p-2 text-agilistic-muted dark:text-zinc-400 hover:text-agilistic-ink dark:hover:text-white hover:bg-agilistic-subtle dark:hover:bg-zinc-800 rounded-full transition">
-          <i data-lucide="download" class="w-4 h-4"></i>
+        <button type="button" class="cg-nav-btn cg-nav-btn--dark" onclick="togglePresentationMode()" title="Präsentationsmodus für Workshop / Beamer" aria-label="Präsentationsmodus">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span class="cg-nav-label">Präsentieren</span>
         </button>
-        <button onclick="document.getElementById('importFile').click()" title="JSON-Backup wieder einlesen" aria-label="Backup importieren" class="p-2 text-agilistic-muted dark:text-zinc-400 hover:text-agilistic-ink dark:hover:text-white hover:bg-agilistic-subtle dark:hover:bg-zinc-800 rounded-full transition">
-          <i data-lucide="upload" class="w-4 h-4"></i>
-        </button>
-        <input type="file" id="importFile" accept="application/json,.json" class="hidden" onchange="importData(this)">
-
-        <!-- Presentation Mode toggle -->
-        <button onclick="togglePresentationMode()" title="Präsentationsmodus für Workshop / Beamer" aria-label="Präsentationsmodus" class="p-2 text-agilistic-muted dark:text-zinc-400 hover:text-agilistic-ink dark:hover:text-white hover:bg-agilistic-subtle dark:hover:bg-zinc-800 rounded-full transition">
-          <i id="presentationIcon" data-lucide="maximize" class="w-4 h-4"></i>
-        </button>
-
-        <!-- Dark Mode Toggle -->
         <div class="lang-switch" role="group" aria-label="Sprache / Language">
           <button type="button" id="langDe" onclick="setLang('de')" aria-pressed="true" lang="de">DE</button>
           <button type="button" id="langEn" onclick="setLang('en')" aria-pressed="false" lang="en">EN</button>
         </div>
-        <button onclick="toggleDarkMode()" title="Erscheinungsbild wechseln" class="p-2 text-agilistic-muted dark:text-zinc-400 hover:text-agilistic-ink dark:hover:text-white hover:bg-agilistic-subtle dark:hover:bg-zinc-800 rounded-full transition">
-          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        <button type="button" class="cg-icon-btn" onclick="toggleDarkMode()" title="Erscheinungsbild wechseln" aria-label="Erscheinungsbild wechseln">
+          <svg id="themeIconMoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="themeIconSun" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
         </button>
+        <div class="cg-menu-wrap">
+          <button type="button" id="menuBtn" class="cg-icon-btn" onclick="toggleMenu(event)" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu" aria-label="Weitere Funktionen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+          </button>
+          <div id="moreMenu" class="cg-menu" hidden>
+            <button type="button" onclick="closeMenu(); openCustomModal()">Eigene Frage hinzufügen</button>
+            <button type="button" onclick="closeMenu(); openCustomModal('suggest')">Frage für den Katalog vorschlagen</button>
+            <div class="cg-menu-sep"></div>
+            <button type="button" class="cg-menu-muted" onclick="closeMenu(); exportData()">Merkliste &amp; eigene Fragen sichern (Backup)</button>
+            <button type="button" class="cg-menu-muted" onclick="closeMenu(); document.getElementById('importFile').click()">Backup einlesen</button>
+          </div>
+          <input type="file" id="importFile" accept="application/json,.json" hidden onchange="importData(this)">
+        </div>
       </div>
   </nav>
 
-  <!-- Hero (Stil wie blog.html) -->
-  <section class="tool-hero">
-    <div class="tool-hero-label">Check-in &amp; Check-out Generator · Facilitation Tool</div>
-    <h1>Menschen. <span>Räume.</span><br>Gute Fragen.</h1>
-    <p id="heroLead">Kein Methoden-Theater, sondern echte Verbindung: 159 kuratierte Check-in &amp; Check-out Impulse für wirksame Retrospektiven, Dailys und Workshops.</p>
-  </section>
+  <!-- Tool -->
+  <main class="cg-main">
+    <button type="button" class="cg-exit" onclick="togglePresentationMode()">Esc · Beenden</button>
+    <h1 class="cg-eyebrow">Check-in &amp; Check-out Generator</h1>
 
-  <!-- Main Workspace Container -->
-  <div class="flex-1 w-full px-[5vw] py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-    
-    <!-- Filter Sidebar (Col 4) -->
-    <aside id="filterSidebar" class="order-last lg:order-none lg:col-span-4 flex flex-col gap-6">
-      <div class="bg-white dark:bg-zinc-900 border border-agilistic-border dark:border-zinc-800 rounded-2xl p-6 shadow-sm space-y-6">
-        
-        <!-- 01 Type Selection -->
-        <div>
-          <div class="flex items-center justify-between mb-2.5">
-            <label class="text-[11px] font-mono uppercase tracking-widest text-agilistic-muted dark:text-zinc-400">01 / Meeting-Phase</label>
-          </div>
-          <div class="grid grid-cols-3 gap-1.5 bg-agilistic-subtle dark:bg-zinc-950 p-1 rounded-xl border border-agilistic-border/60 dark:border-zinc-800 text-xs font-semibold">
-            <button onclick="setTypeFilter('all')" id="btnTypeAll" class="py-2 rounded-lg transition text-agilistic-muted dark:text-zinc-400">Alle</button>
-            <button onclick="setTypeFilter('checkin')" id="btnTypeCheckin" class="py-2 rounded-lg transition bg-white dark:bg-zinc-800 text-agilistic-ink dark:text-white shadow-sm">Check-in</button>
-            <button onclick="setTypeFilter('checkout')" id="btnTypeCheckout" class="py-2 rounded-lg transition text-agilistic-muted dark:text-zinc-400">Check-out</button>
-          </div>
-        </div>
+    <!-- KARTEN-ANSICHT -->
+    <section id="cardView">
+      <p class="cg-sentence" id="sentence">
+        <span id="sentLead">Ich suche einen</span>
+        <button type="button" class="cg-pill" id="pill-tone" data-slot="tone" onclick="openSlot('tone')" aria-expanded="false" aria-controls="slotPanel"><span id="pillToneText"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="cg-pill" id="pill-phase" data-slot="phase" onclick="openSlot('phase')" aria-expanded="false" aria-controls="slotPanel"><span id="pillPhaseText"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <span id="sentFor">für</span>
+        <button type="button" class="cg-pill" id="pill-ctx" data-slot="ctx" onclick="openSlot('ctx')" aria-expanded="false" aria-controls="slotPanel"><span id="pillCtxText"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span>,</span>
+        <button type="button" class="cg-pill" id="pill-depth" data-slot="depth" onclick="openSlot('depth')" aria-expanded="false" aria-controls="slotPanel"><span id="pillDepthText"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span>.</span>
+      </p>
+      <div id="slotPanel" class="cg-slot-panel" role="group" hidden></div>
 
-        <!-- 02 Depth / Psychological Safety Level -->
-        <div>
-          <div class="flex justify-between items-center mb-2.5">
-            <label class="text-[11px] font-mono uppercase tracking-widest text-agilistic-muted dark:text-zinc-400">02 / Tiefe & Vertrauen</label>
-            <span id="depthLabel" class="text-xs font-semibold text-agilistic-accent">Alle Stufen</span>
+      <div class="cg-stack">
+        <div class="cg-stack-back cg-stack-back--1" aria-hidden="true"></div>
+        <div class="cg-stack-back cg-stack-back--2" aria-hidden="true"></div>
+        <article id="questionCard" class="cg-card" aria-live="polite">
+          <div class="cg-card-meta">
+            <span class="cg-card-phase" id="cardPhase">Check-in</span>
+            <span aria-hidden="true">·</span>
+            <span id="cardCat"></span>
+            <span aria-hidden="true">·</span>
+            <span class="cg-depth"><span class="cg-dots" id="cardDots" aria-hidden="true"><i></i><i></i><i></i></span><span id="cardDepth"></span></span>
+            <span id="cardOwn" class="cg-own" hidden>Eigene Frage</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
-            <button onclick="setDepthFilter(1)" id="depthBtn1" class="py-2.5 px-2 text-left rounded-xl border border-agilistic-border dark:border-zinc-800 transition hover:border-agilistic-accent">
-              <span class="block font-mono text-[10px] text-emerald-700 dark:text-emerald-400">STUFE 01</span>
-              <span class="text-xs text-agilistic-ink dark:text-zinc-200 font-semibold mt-0.5 block">Locker</span>
-            </button>
-            <button onclick="setDepthFilter(2)" id="depthBtn2" class="py-2.5 px-2 text-left rounded-xl border border-agilistic-border dark:border-zinc-800 transition hover:border-agilistic-accent">
-              <span class="block font-mono text-[10px] text-amber-700 dark:text-amber-400">STUFE 02</span>
-              <span class="text-xs text-agilistic-ink dark:text-zinc-200 font-semibold mt-0.5 block">Persönlich</span>
-            </button>
-            <button onclick="setDepthFilter(3)" id="depthBtn3" class="py-2.5 px-2 text-left rounded-xl border border-agilistic-border dark:border-zinc-800 transition hover:border-agilistic-accent">
-              <span class="block font-mono text-[10px] text-rose-700 dark:text-rose-400">STUFE 03</span>
-              <span class="text-xs text-agilistic-ink dark:text-zinc-200 font-semibold mt-0.5 block">Tiefgang</span>
-            </button>
+          <p id="cardPrompt" class="cg-card-q"></p>
+          <div id="cardEmpty" class="cg-card-empty" hidden>
+            <p>Für diese Kombination gibt es noch keine Frage.</p>
+            <button type="button" class="cg-btn-outline" onclick="loosenFilters()">Tiefgang und alle Töne zulassen</button>
           </div>
-          <button onclick="setDepthFilter(0)" id="depthResetBtn" class="mt-2 text-[11px] text-agilistic-muted hover:text-agilistic-accent dark:text-zinc-400 transition flex items-center gap-1">
-            <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Alle Vertrauensstufen einbeziehen
-          </button>
-        </div>
-
-        <!-- 03 Tone / Category Pills -->
-        <div>
-          <label class="text-[11px] font-mono uppercase tracking-widest text-agilistic-muted dark:text-zinc-400 block mb-2.5">03 / Tonalität & Fokus</label>
-          <div class="flex flex-wrap gap-1.5" id="categoryContainer">
-            <!-- Dynamically generated pills -->
+          <div class="cg-card-foot">
+            <div class="cg-timer">
+              <button type="button" id="timerBtn" class="cg-timer-btn" onclick="toggleTimer()">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>
+                <span id="timerLabel">Runde starten</span>
+              </button>
+              <button type="button" class="cg-timer-dur" onclick="cycleDuration()" title="Dauer der Runde ändern"><span id="timerDur">1 Min.</span> <span id="timerPer">pro Person</span></button>
+            </div>
+            <div class="cg-card-actions">
+              <button type="button" id="cardFavBtn" class="cg-icon-btn cg-icon-btn--ghost" onclick="toggleCurrentFavorite()" title="Als Favorit merken" aria-label="Als Favorit merken" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>
+              </button>
+              <button type="button" class="cg-icon-btn cg-icon-btn--ghost" onclick="speakCurrentQuestion()" title="Frage laut vorlesen" aria-label="Frage laut vorlesen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+              </button>
+              <button type="button" class="cg-text-btn" onclick="copyQuestionToClipboard()" title="Für Miro / Teams kopieren">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Kopieren</span>
+              </button>
+            </div>
           </div>
-        </div>
-
-        <!-- 04 Context Select -->
-        <div>
-          <label class="text-[11px] font-mono uppercase tracking-widest text-agilistic-muted dark:text-zinc-400 block mb-2.5">04 / Anlass & Format</label>
-          <select id="contextSelect" onchange="setContextFilter(this.value)" class="w-full text-xs font-medium rounded-xl border border-agilistic-border dark:border-zinc-800 bg-agilistic-bg dark:bg-zinc-950 px-3.5 py-2.5 text-agilistic-ink dark:text-zinc-200 focus:outline-none focus:border-agilistic-accent">
-            <option value="all">Alle Formate (Framework-unabhängig)</option>
-            <option value="daily">Daily / Standup (Kurz & Fokus)</option>
-            <option value="retro">Retrospektive (Reflexion & Lernen)</option>
-            <option value="kickoff">Workshop / Projekt Kick-off</option>
-            <option value="teamevent">Team-Building & Offsite</option>
-            <option value="friday">Freitag / Wochenabschluss</option>
-          </select>
-        </div>
-
-        <!-- Filter Quick Status & Reset -->
-        <div class="pt-3 border-t border-agilistic-border dark:border-zinc-800 flex items-center justify-between text-xs text-agilistic-muted dark:text-zinc-400">
-          <span id="matchCounter" class="font-mono">– Fragen aktiv</span>
-          <button onclick="resetFilters()" class="text-agilistic-accent hover:underline font-semibold">Filter zurücksetzen</button>
-        </div>
+          <div class="cg-progress" aria-hidden="true"><div id="timerBar"></div></div>
+        </article>
       </div>
-    </aside>
 
-    <!-- Content Area (Col 8) -->
-    <main class="lg:col-span-8 flex flex-col justify-between">
-      
-      <!-- CARD VIEW -->
-      <section id="cardViewSection" class="flex flex-col justify-between h-full">
-        
-        <!-- Big Editorial Presentation Card -->
-        <div id="questionCard" class="w-full bg-white dark:bg-zinc-900 border border-agilistic-border dark:border-zinc-800 rounded-3xl p-8 sm:p-12 shadow-sm flex flex-col justify-between min-h-[400px] sm:min-h-[460px] transition-all relative overflow-hidden">
-          
-          <!-- Subtle Top Accent Line -->
-          <div class="absolute top-0 left-0 right-0 h-[3px] bg-agilistic-accent"></div>
-
-          <!-- Card Top Bar: Badges & Actions -->
-          <div class="flex items-start justify-between gap-3 mb-8">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="cardPhaseBadge" class="text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-agilistic-accentSoft text-agilistic-accent border border-agilistic-accent/20">
-                Check-in
-              </span>
-              <span id="cardCategoryBadge" class="text-xs font-medium px-3 py-1 rounded-full bg-agilistic-subtle dark:bg-zinc-800 text-agilistic-ink dark:text-zinc-300">
-                Lustig & Schmunzeln
-              </span>
-              <span id="cardDepthBadge" class="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                Stufe 1
-              </span>
-            </div>
-
-            <div class="flex items-center gap-1">
-              <button id="speakBtn" onclick="speakCurrentQuestion()" title="Frage laut vorlesen" class="p-2 text-agilistic-muted hover:text-agilistic-ink dark:hover:text-white rounded-xl hover:bg-agilistic-subtle dark:hover:bg-zinc-800 transition">
-                <i data-lucide="volume-2" class="w-5 h-5"></i>
-              </button>
-              <button id="cardFavBtn" onclick="toggleCurrentFavorite()" title="Als Favorit merken" class="p-2 text-agilistic-muted hover:text-agilistic-accent rounded-xl hover:bg-agilistic-subtle dark:hover:bg-zinc-800 transition">
-                <i id="cardFavIcon" data-lucide="heart" class="w-5 h-5"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- The Question Content (Editorial Serif Display) -->
-          <div class="my-auto py-6 text-left sm:px-2">
-            <span class="font-mono text-xs uppercase tracking-widest text-agilistic-accent block mb-3">Impulsfrage →</span>
-            <p id="cardPrompt" class="font-editorial text-3xl sm:text-4xl md:text-[2.75rem] !font-bold !tracking-[-0.03em] leading-[1.15] text-agilistic-ink dark:text-white transition-opacity duration-200">
-              Lade Frage...
-            </p>
-            <p id="cardContextNote" class="text-xs font-mono text-agilistic-muted dark:text-zinc-400 mt-5">
-              <!-- Context tip -->
-            </p>
-          </div>
-
-          <!-- Card Bottom Bar: Counter, Subtle Timer & Copy -->
-          <div class="pt-6 border-t border-agilistic-border dark:border-zinc-800 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <div class="text-xs font-mono text-agilistic-muted dark:text-zinc-400">
-                KARTE <span id="cardCurrentIndex" class="font-bold text-agilistic-ink dark:text-white">01</span> / <span id="cardTotalCount">159</span>
-              </div>
-
-              <!-- Subtle Inline Timebox Pill -->
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-agilistic-subtle/70 dark:bg-zinc-800/70 border border-agilistic-border/70 dark:border-zinc-700/70 text-[11px] font-mono text-agilistic-muted dark:text-zinc-400">
-                <button id="timerToggleBtn" onclick="toggleTimer()" title="Timebox starten/pausieren" class="hover:text-agilistic-accent transition flex items-center gap-1">
-                  <i data-lucide="timer" class="w-3.5 h-3.5 text-agilistic-accent"></i>
-                  <span id="timerDisplay" class="font-semibold text-agilistic-ink dark:text-zinc-200">01:00</span>
-                </button>
-                <select id="timerDurationSelect" onchange="updateTimerDuration(this.value)" title="Dauer wählen" class="bg-transparent text-[10px] text-agilistic-muted dark:text-zinc-400 focus:outline-none cursor-pointer">
-                  <option value="30">30s</option>
-                  <option value="45">45s</option>
-                  <option value="60" selected>60s</option>
-                  <option value="90">90s</option>
-                </select>
-                <button onclick="resetTimer()" title="Timer zurücksetzen" class="hover:text-agilistic-ink dark:hover:text-white transition">
-                  <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Copy Action -->
-            <button onclick="copyQuestionToClipboard()" class="text-xs font-semibold px-3.5 py-2 rounded-xl border border-agilistic-border dark:border-zinc-700 hover:border-agilistic-ink dark:hover:border-zinc-500 text-agilistic-ink dark:text-zinc-200 transition flex items-center gap-1.5">
-              <i data-lucide="copy" class="w-3.5 h-3.5 text-agilistic-accent"></i>
-              <span id="copyFeedbackText">Für Miro / Teams kopieren</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Carousel Navigation Controls -->
-        <div class="w-full mt-6 flex items-center justify-between gap-3">
-          <button onclick="prevQuestion()" class="p-4 rounded-full bg-white dark:bg-zinc-900 border border-agilistic-border dark:border-zinc-800 hover:border-agilistic-ink dark:hover:border-zinc-600 text-agilistic-ink dark:text-zinc-200 transition shadow-sm" title="Vorherige Frage (Pfeil links)">
-            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+      <div class="cg-controls">
+        <button type="button" class="cg-draw" onclick="drawQuestion()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4"/></svg>
+          <span>Neue Frage ziehen</span>
+          <kbd>Leertaste</kbd>
+        </button>
+        <div class="cg-steps">
+          <button type="button" id="backBtn" class="cg-round-btn" onclick="stepBack()" title="Vorherige Frage (Pfeil links)" aria-label="Vorherige Frage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
           </button>
-
-          <!-- Big Shuffle Button in Agilistic Terracotta / Ink style -->
-          <button onclick="shuffleQuestion()" class="flex-1 max-w-md py-4 px-6 rounded-full bg-agilistic-accent hover:bg-agilistic-accentHover active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-sm flex items-center justify-center gap-3 transition">
-            <i data-lucide="shuffle" class="w-4 h-4"></i>
-            <span>Zufällige Frage ziehen</span>
-            <span class="hidden sm:inline-block text-[11px] bg-black/15 px-2 py-0.5 rounded-full font-mono">Leertaste</span>
-          </button>
-
-          <button onclick="nextQuestion()" class="p-4 rounded-full bg-white dark:bg-zinc-900 border border-agilistic-border dark:border-zinc-800 hover:border-agilistic-ink dark:hover:border-zinc-600 text-agilistic-ink dark:text-zinc-200 transition shadow-sm" title="Nächste Frage (Pfeil rechts)">
-            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          <button type="button" class="cg-round-btn" onclick="stepForward()" title="Nächste Frage (Pfeil rechts)" aria-label="Nächste Frage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
         </div>
-        <div class="suggest-strip">
-          <span>Kennst du eine gute Frage, die hier fehlt?</span>
-          <button type="button" onclick="openCustomModal('suggest')">Frage vorschlagen →</button>
-        </div>
-      </section>
+        <p class="cg-pool-info"><span id="poolInfo"></span><br><span class="cg-keys">Tasten: Leertaste neue Frage · ← → blättern · T Timer</span></p>
+      </div>
 
-      <!-- LIST VIEW -->
-      <section id="listViewSection" class="hidden flex-col h-[550px] bg-white dark:bg-zinc-900 border border-agilistic-border dark:border-zinc-800 rounded-3xl p-6 shadow-sm overflow-hidden">
-        <!-- List Header & Search -->
-        <div class="flex flex-col sm:flex-row gap-3 items-center justify-between pb-4 border-b border-agilistic-border dark:border-zinc-800">
-          <div class="relative w-full sm:w-80">
-            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-3 text-agilistic-muted"></i>
-            <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="159 Fragen nach Stichwort durchsuchen..." class="w-full pl-10 pr-3 py-2 text-xs rounded-xl bg-agilistic-bg dark:bg-zinc-950 border border-agilistic-border dark:border-zinc-800 text-agilistic-ink dark:text-zinc-100 focus:outline-none focus:border-agilistic-accent">
-          </div>
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-            <button onclick="toggleFavFilter()" id="favOnlyBtn" class="text-xs px-3.5 py-2 rounded-xl border border-agilistic-border dark:border-zinc-800 hover:border-agilistic-accent flex items-center gap-1.5 font-semibold transition text-agilistic-ink dark:text-zinc-300">
-              <i data-lucide="heart" class="w-3.5 h-3.5 text-agilistic-accent"></i> Merkliste (<span id="favCount">0</span>)
-            </button>
-          </div>
-        </div>
+      <div class="cg-history">
+        <h2>In dieser Runde schon gezogen</h2>
+        <div id="historyList" class="cg-history-list"></div>
+        <p id="historyEmpty" class="cg-muted">Noch nichts – gezogene Fragen erscheinen hier und kommen erst wieder, wenn alle passenden durch sind.</p>
+      </div>
+    </section>
 
-        <!-- Scrollable List of Questions -->
-        <div id="questionsListContainer" class="flex-1 overflow-y-auto custom-scrollbar divide-y divide-agilistic-border/60 dark:divide-zinc-800 mt-2">
-          <!-- Dynamic List items -->
-        </div>
-      </section>
+    <!-- LISTEN-ANSICHT -->
+    <section id="listView" hidden>
+      <div class="cg-list-head">
+        <h2 class="cg-list-title">Alle Fragen</h2>
+        <p class="cg-muted" id="listInfo"></p>
+      </div>
+      <div class="cg-list-tools">
+        <label class="cg-search">
+          <span class="cg-sr">Fragen durchsuchen</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" oninput="handleSearch(this.value)" placeholder="Stichwort, z. B. Energie, Wochenende, Team …">
+        </label>
+        <div class="cg-chips" id="listPhaseChips"></div>
+        <button type="button" id="favOnlyBtn" class="cg-chip" onclick="toggleFavFilter()" aria-pressed="false"><span id="favOnlyLabel">Merkliste</span> (<span id="favCount">0</span>)</button>
+      </div>
+      <p id="listEmpty" class="cg-muted cg-list-empty" hidden>Keine passenden Fragen gefunden.</p>
+      <div id="questionsListContainer" class="cg-list"></div>
+    </section>
 
-    </main>
-  </div>
+    <p class="cg-lead" id="heroLead">Kein Methoden-Theater, sondern echte Verbindung: 159 kuratierte Check-in &amp; Check-out Impulse für wirksame Retrospektiven, Dailys und Workshops.</p>
+    <div class="suggest-strip cg-suggest">
+      <span>Kennst du eine gute Frage, die hier fehlt?</span>
+      <button type="button" onclick="openCustomModal('suggest')">Frage vorschlagen →</button>
+    </div>
+  </main>
 
   <!-- Aus dem Blog -->
   <style>
@@ -492,9 +542,16 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
     <span id="toastMessage">In Zwischenablage kopiert!</span>
   </div>
 
-  <script src="checkin-questions.js?v=2026-11-09"></script>
-  <script src="checkin-i18n.js?v=2026-11-09"></script>
+  <script src="checkin-questions.js?v=2026-12-17"></script>
+  <script src="checkin-i18n.js?v=2026-12-17"></script>
   <script>
+    // ============================================================
+    // Check-in & Check-out Generator v2
+    // Aufbau: 0 Sprache · 1 Daten · 2 Zustand · 3 Ziehen & Blättern
+    //         4 Satz-Steuerung · 5 Karte · 6 Liste · 7 Timer
+    //         8 Merkliste, Kopieren, Vorlesen · 9 Eigene Fragen & Backup
+    //         10 Menü, Theme, Vollbild · 11 Tastatur & Start
+    // ============================================================
 
     // --- 0. SPRACHE (DE/EN) ---
     // Deutsch ist Standard. Englisch via ?lang=en oder Umschalter (Wahl wird gespeichert).
@@ -509,7 +566,7 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
       return 'de';
     })();
     function t(de) { return LANG === 'en' && I18N_EN[de] ? I18N_EN[de] : de; }
-    // Text mit Platzhaltern: tf('{n} Fragen aktiv', { n: 12 })
+    // Text mit Platzhaltern: tf('{n} Fragen', { n: 12 })
     function tf(de, vars) { return t(de).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars) ? vars[k] : m); }
     function qText(q) { return LANG === 'en' && q.en ? q.en : q.text; }
     function quote(txt) { return LANG === 'en' ? `“${txt}”` : `«${txt}»`; }
@@ -517,7 +574,7 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
     function applyStaticI18n() {
       const root = document.body;
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-        acceptNode: n => (n.parentElement && !n.parentElement.closest('script,style,#cardPrompt,#questionsListContainer')) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        acceptNode: n => (n.parentElement && !n.parentElement.closest('script,style,#cardPrompt,#questionsListContainer,#historyList,#slotPanel,.cg-pill')) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
       });
       let n;
       while ((n = walker.nextNode())) {
@@ -529,7 +586,7 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
         const key = n.__de.trim();
         n.nodeValue = LANG === 'en' ? n.__de.replace(key, I18N_EN[key]) : n.__de;
       }
-      root.querySelectorAll('[title],[placeholder],[aria-label],[alt]').forEach(el => {
+      root.querySelectorAll('[title],[placeholder],[aria-label]').forEach(el => {
         ['title', 'placeholder', 'aria-label'].forEach(attr => {
           if (!el.hasAttribute(attr)) return;
           const store = 'de_' + attr.replace('-', '_');
@@ -540,11 +597,8 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
           el.setAttribute(attr, t(el.dataset[store]));
         });
       });
-      const total = DEFAULT_QUESTIONS.length;
       const lead = document.getElementById('heroLead');
-      if (lead) lead.textContent = tf('Kein Methoden-Theater, sondern echte Verbindung: {n} kuratierte Check-in & Check-out Impulse für wirksame Retrospektiven, Dailys und Workshops.', { n: total });
-      const search = document.getElementById('searchInput');
-      if (search) search.placeholder = tf('{n} Fragen nach Stichwort durchsuchen...', { n: total });
+      if (lead) lead.textContent = tf('Kein Methoden-Theater, sondern echte Verbindung: {n} kuratierte Check-in & Check-out Impulse für wirksame Retrospektiven, Dailys und Workshops.', { n: DEFAULT_QUESTIONS.length });
       document.documentElement.lang = LANG;
       const de = document.getElementById('langDe'), en = document.getElementById('langEn');
       if (de && en) { de.setAttribute('aria-pressed', String(LANG === 'de')); en.setAttribute('aria-pressed', String(LANG === 'en')); }
@@ -560,45 +614,56 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
         history.replaceState(null, '', url);
       } catch (e) {}
       applyStaticI18n();
-      renderCategoryPills();
-      setDepthFilter(state.activeDepth);
+      renderAll();
     }
 
-    // --- 1. QUESTIONS DATABASE (ausgelagert in checkin-questions.js) ---
+    // --- 1. DATEN ---
     const DEFAULT_QUESTIONS = window.CHECKIN_QUESTIONS || [];
     if (!DEFAULT_QUESTIONS.length) console.error('checkin-questions.js nicht geladen – Fragen fehlen.');
 
+    // Kategorien: Name (Karte/Liste/Modal), Adjektiv (Satz), Chip (Auswahl im Satz)
     const CATEGORIES = {
-      funny: { label: 'Lustig & Schmunzeln', icon: 'smile' },
-      reflect: { label: 'Reflexion & Tiefgang', icon: 'compass' },
-      energy: { label: 'Energie & Barometer', icon: 'zap' },
-      creative: { label: 'Kreativ & Perspektive', icon: 'lightbulb' },
-      team: { label: 'Team & Wertschätzung', icon: 'users' }
+      funny:    { label: 'Lustig & Schmunzeln',   adj: 'lustigen',       chip: 'Lustig' },
+      reflect:  { label: 'Reflexion & Tiefgang',  adj: 'nachdenklichen', chip: 'Nachdenklich' },
+      energy:   { label: 'Energie & Barometer',   adj: 'energetischen',  chip: 'Energie & Stimmung' },
+      creative: { label: 'Kreativ & Perspektive', adj: 'kreativen',      chip: 'Kreativ' },
+      team:     { label: 'Team & Wertschätzung',  adj: 'verbindenden',   chip: 'Verbindend' }
     };
+    const CAT_KEYS = Object.keys(CATEGORIES);
+    const PHASES = [['checkin', 'Check-in'], ['checkout', 'Check-out']];
+    // Anlass: [Wert, Text im Satz, Text in der Auswahl/Liste]
+    const CONTEXTS = [
+      ['all', 'irgendein Meeting', 'Jedes Meeting'],
+      ['daily', 'das Daily', 'Daily'],
+      ['retro', 'die Retro', 'Retro'],
+      ['kickoff', 'den Kick-off', 'Kick-off'],
+      ['teamevent', 'das Team-Event', 'Team-Event'],
+      ['friday', 'den Wochenabschluss', 'Wochenabschluss']
+    ];
+    // Tiefe als Obergrenze: zeigt alle Fragen bis zu dieser Stufe
+    const DEPTHS = [[1, 'höchstens locker'], [2, 'bis persönlich'], [3, 'auch mit Tiefgang']];
+    const DEPTH_NAMES = { 1: 'Locker', 2: 'Persönlich', 3: 'Tiefgang' };
+    const DURATIONS = [30, 45, 60, 90];
+    const HISTORY_MAX = 30;
 
-    // --- 1b. ROBUSTHEIT ---
-    // Icons sind Dekoration: Ein blockiertes Icon-CDN darf die Bedienung nicht lahmlegen.
-    function safeIcons() {
-      try {
-        if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
-      } catch (e) { /* Icons bleiben aus, Tool bleibt bedienbar */ }
-    }
-
-    // --- 2. STATE MANAGEMENT ---
+    // --- 2. ZUSTAND ---
+    const DEFAULT_SETTINGS = { phase: 'checkin', ctx: 'all', depth: 2, cats: CAT_KEYS.slice() };
     let state = {
       questions: [],
-      filteredQuestions: [],
-      currentIndex: 0,
-      activeType: 'checkin',
-      activeDepth: 0,
-      selectedCategories: new Set(['funny', 'reflect', 'energy', 'creative', 'team']),
-      activeContext: 'all',
+      settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+      currentId: null,
+      drawn: [],        // in dieser Runde schon gezogen (Shuffle-Bag)
+      hist: [],         // zurück (neueste zuerst)
+      fwd: [],          // vorwärts nach «zurück»
+      openSlot: null,
+      view: 'card',
+      listPhase: 'all',
       searchQuery: '',
       showFavoritesOnly: false,
       favorites: new Set(),
-      viewMode: 'card',
-      timerSeconds: 60,
       timerTotal: 60,
+      timerLeft: 60,
+      timerEnd: 0,
       timerInterval: null,
       isTimerRunning: false
     };
@@ -608,532 +673,447 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
         const savedCustom = localStorage.getItem('custom_checkin_questions');
         const customItems = savedCustom ? JSON.parse(savedCustom) : [];
         state.questions = [...DEFAULT_QUESTIONS, ...customItems];
-
-        const savedFavs = localStorage.getItem('checkin_favorites');
-        if (savedFavs) {
-          state.favorites = new Set(JSON.parse(savedFavs));
-        }
-      } catch (e) {
-        state.questions = [...DEFAULT_QUESTIONS];
-      }
-    }
-
-    function saveFavorites() {
+      } catch (e) { state.questions = [...DEFAULT_QUESTIONS]; }
       try {
-        localStorage.setItem('checkin_favorites', JSON.stringify([...state.favorites]));
+        const savedFavs = localStorage.getItem('checkin_favorites');
+        if (savedFavs) state.favorites = new Set(JSON.parse(savedFavs));
+      } catch (e) {}
+      try {
+        const s = JSON.parse(localStorage.getItem('checkin_settings') || 'null');
+        if (s && typeof s === 'object') {
+          if (PHASES.some(p => p[0] === s.phase)) state.settings.phase = s.phase;
+          if (CONTEXTS.some(c => c[0] === s.ctx)) state.settings.ctx = s.ctx;
+          if ([1, 2, 3].includes(s.depth)) state.settings.depth = s.depth;
+          if (Array.isArray(s.cats)) { const c = s.cats.filter(k => CATEGORIES[k]); if (c.length) state.settings.cats = c; }
+        }
+        const d = parseInt(localStorage.getItem('checkin_timer') || '', 10);
+        if (DURATIONS.includes(d)) { state.timerTotal = d; state.timerLeft = d; }
       } catch (e) {}
     }
-
+    function saveSettings() { try { localStorage.setItem('checkin_settings', JSON.stringify(state.settings)); } catch (e) {} }
+    function saveFavorites() { try { localStorage.setItem('checkin_favorites', JSON.stringify([...state.favorites])); } catch (e) {} }
     function saveCustomQuestionsToStorage(newQ) {
       try {
-        const savedCustom = localStorage.getItem('custom_checkin_questions');
-        const list = savedCustom ? JSON.parse(savedCustom) : [];
+        const saved = localStorage.getItem('custom_checkin_questions');
+        const list = saved ? JSON.parse(saved) : [];
         list.push(newQ);
         localStorage.setItem('custom_checkin_questions', JSON.stringify(list));
       } catch (e) {}
     }
 
-    // --- 3. FILTERING LOGIC ---
-    function applyFilters() {
-      state.filteredQuestions = state.questions.filter(q => {
-        if (state.activeType !== 'all' && q.type !== state.activeType) return false;
-        if (state.activeDepth !== 0 && q.depth !== state.activeDepth) return false;
-        if (!state.selectedCategories.has(q.category)) return false;
-        if (state.activeContext !== 'all' && q.context !== 'all' && q.context !== state.activeContext) return false;
+    // --- 3. ZIEHEN & BLÄTTERN ---
+    // Pool = alle Fragen, die zum Satz passen. Zwischen den Teilen gilt UND,
+    // bei der Tonalität ODER, beim Anlass zählen universelle Fragen immer mit.
+    function getPool() {
+      const s = state.settings;
+      return state.questions.filter(q =>
+        q.type === s.phase &&
+        (q.depth || 1) <= s.depth &&
+        (s.ctx === 'all' || !q.context || q.context === 'all' || q.context === s.ctx) &&
+        s.cats.includes(q.category)
+      );
+    }
+    function byId(id) { return state.questions.find(q => q.id === id); }
+    function current() { return state.currentId ? byId(state.currentId) : null; }
+
+    // Shuffle-Bag: erst wenn alle passenden Fragen gezogen sind, kommt eine wieder
+    function drawQuestion() {
+      const pool = getPool();
+      let fresh = pool.filter(q => !state.drawn.includes(q.id) && q.id !== state.currentId);
+      if (!fresh.length) {
+        state.drawn = [];
+        fresh = pool.filter(q => q.id !== state.currentId);
+        if (!fresh.length) fresh = pool;
+      }
+      if (!fresh.length) { setCurrent(null, { keepHistory: true }); return; }
+      const next = fresh[Math.floor(Math.random() * fresh.length)];
+      state.drawn.push(next.id);
+      setCurrent(next.id);
+    }
+
+    function setCurrent(id, opts) {
+      opts = opts || {};
+      if (!opts.fromStep) {
+        if (state.currentId && state.currentId !== id) state.hist = [state.currentId, ...state.hist.filter(h => h !== state.currentId && h !== id)].slice(0, HISTORY_MAX);
+        state.fwd = [];
+      }
+      state.currentId = id;
+      resetTimer();
+      renderCard(true);
+      renderHistory();
+    }
+
+    function stepBack() {
+      if (!state.hist.length) return;
+      state.fwd = [state.currentId, ...state.fwd].filter(Boolean);
+      const id = state.hist.shift();
+      setCurrent(id, { fromStep: true });
+    }
+    function stepForward() {
+      if (!state.fwd.length) { drawQuestion(); return; }
+      state.hist = [state.currentId, ...state.hist].filter(Boolean).slice(0, HISTORY_MAX);
+      const id = state.fwd.shift();
+      setCurrent(id, { fromStep: true });
+    }
+    function showQuestion(id) { setCurrent(id); }
+
+    // --- 4. SATZ-STEUERUNG ---
+    function toneLabel() {
+      const c = state.settings.cats;
+      if (c.length === CAT_KEYS.length) return t('beliebigen');
+      if (c.length === 1) return t(CATEGORIES[c[0]].adj);
+      if (c.length === 2) return t(CATEGORIES[c[0]].adj) + ' ' + t('oder') + ' ' + t(CATEGORIES[c[1]].adj);
+      return t('gemischten');
+    }
+    function renderSentence() {
+      const s = state.settings;
+      const tone = toneLabel();
+      // Englisch: «I need a/an … check-in», bei «any» ohne Artikel
+      let lead = t('Ich suche einen');
+      if (LANG === 'en') lead = s.cats.length === CAT_KEYS.length ? 'I need' : (/^[aeiou]/i.test(tone) ? 'I need an' : 'I need a');
+      document.getElementById('sentLead').textContent = lead;
+      document.getElementById('sentFor').textContent = t('für');
+      document.getElementById('pillToneText').textContent = tone;
+      document.getElementById('pillPhaseText').textContent = PHASES.find(p => p[0] === s.phase)[1];
+      document.getElementById('pillCtxText').textContent = t(CONTEXTS.find(c => c[0] === s.ctx)[1]);
+      document.getElementById('pillDepthText').textContent = t(DEPTHS.find(d => d[0] === s.depth)[1]);
+      document.querySelectorAll('.cg-pill').forEach(p => p.setAttribute('aria-expanded', String(p.dataset.slot === state.openSlot)));
+      renderSlotPanel();
+    }
+
+    function openSlot(slot) {
+      state.openSlot = state.openSlot === slot ? null : slot;
+      renderSentence();
+      if (state.openSlot) { const first = document.querySelector('#slotPanel button'); if (first) first.focus({ preventScroll: true }); }
+    }
+    function closeSlot() { if (state.openSlot) { const s = state.openSlot; state.openSlot = null; renderSentence(); const p = document.getElementById('pill-' + s); if (p) p.focus({ preventScroll: true }); } }
+
+    function chip(label, pressed, onClick) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cg-chip';
+      b.textContent = label;
+      b.setAttribute('aria-pressed', String(pressed));
+      b.addEventListener('click', onClick);
+      return b;
+    }
+
+    function changeSettings(patch, keepOpen) {
+      Object.assign(state.settings, patch);
+      state.drawn = [];
+      if (!keepOpen) state.openSlot = null;
+      saveSettings();
+      renderSentence();
+      drawQuestion();
+      if (keepOpen && state.openSlot) {
+        // Fokus im offenen Auswahlfeld halten
+        const btns = document.querySelectorAll('#slotPanel button');
+        if (keepOpen.focusIndex != null && btns[keepOpen.focusIndex]) btns[keepOpen.focusIndex].focus({ preventScroll: true });
+      }
+    }
+
+    function renderSlotPanel() {
+      const panel = document.getElementById('slotPanel');
+      panel.innerHTML = '';
+      const s = state.settings;
+      if (!state.openSlot) { panel.hidden = true; return; }
+      panel.hidden = false;
+      if (state.openSlot === 'phase') {
+        panel.setAttribute('aria-label', t('Phase'));
+        PHASES.forEach(([v, l]) => panel.appendChild(chip(l, s.phase === v, () => changeSettings({ phase: v }))));
+      }
+      if (state.openSlot === 'ctx') {
+        panel.setAttribute('aria-label', t('Anlass'));
+        CONTEXTS.forEach(([v, , l]) => panel.appendChild(chip(t(l), s.ctx === v, () => changeSettings({ ctx: v }))));
+      }
+      if (state.openSlot === 'depth') {
+        panel.setAttribute('aria-label', t('Tiefe'));
+        DEPTHS.forEach(([v, l]) => panel.appendChild(chip(t(l), s.depth === v, () => changeSettings({ depth: v }))));
+      }
+      if (state.openSlot === 'tone') {
+        // Mehrfachauswahl: Feld bleibt offen, bis man den Satzteil erneut anklickt oder Esc drückt
+        panel.setAttribute('aria-label', t('Tonalität'));
+        const allOn = s.cats.length === CAT_KEYS.length;
+        panel.appendChild(chip(t('Jeder Ton'), allOn, () => changeSettings({ cats: CAT_KEYS.slice() }, { focusIndex: 0 })));
+        CAT_KEYS.forEach((k, i) => {
+          const sel = !allOn && s.cats.includes(k);
+          panel.appendChild(chip(t(CATEGORIES[k].chip), sel, () => {
+            let cats;
+            if (allOn) cats = [k];
+            else {
+              cats = sel ? s.cats.filter(x => x !== k) : [...s.cats, k];
+              if (!cats.length) cats = CAT_KEYS.slice();
+            }
+            cats = CAT_KEYS.filter(x => cats.includes(x));   // feste Reihenfolge
+            changeSettings({ cats }, { focusIndex: i + 1 });
+          }));
+        });
+        const done = chip(t('Fertig'), false, closeSlot);
+        done.classList.add('cg-chip--done');
+        panel.appendChild(done);
+      }
+    }
+
+    function loosenFilters() { changeSettings({ depth: 3, cats: CAT_KEYS.slice() }); }
+
+    // --- 5. KARTE ---
+    function renderCard(animate) {
+      const q = current();
+      const prompt = document.getElementById('cardPrompt');
+      const empty = document.getElementById('cardEmpty');
+      const card = document.getElementById('questionCard');
+      document.getElementById('cardPhase').textContent = state.settings.phase === 'checkin' ? 'Check-in' : 'Check-out';
+      if (!q) {
+        prompt.hidden = true; empty.hidden = false;
+        document.getElementById('cardCat').textContent = '–';
+        document.getElementById('cardDepth').textContent = '–';
+        document.querySelectorAll('#cardDots i').forEach(i => i.classList.remove('on'));
+        document.getElementById('cardOwn').hidden = true;
+      } else {
+        prompt.hidden = false; empty.hidden = true;
+        prompt.textContent = qText(q);
+        document.getElementById('cardPhase').textContent = q.type === 'checkin' ? 'Check-in' : 'Check-out';
+        document.getElementById('cardCat').textContent = t((CATEGORIES[q.category] || { label: q.category }).label);
+        document.getElementById('cardDepth').textContent = t(DEPTH_NAMES[q.depth] || DEPTH_NAMES[1]);
+        document.querySelectorAll('#cardDots i').forEach((i, n) => i.classList.toggle('on', n < (q.depth || 1)));
+        document.getElementById('cardOwn').hidden = !String(q.id).startsWith('cust-');
+      }
+      const fav = document.getElementById('cardFavBtn');
+      fav.setAttribute('aria-pressed', String(!!(q && state.favorites.has(q.id))));
+      document.getElementById('backBtn').disabled = !state.hist.length;
+      const pool = getPool();
+      const fresh = pool.filter(x => !state.drawn.includes(x.id)).length;
+      document.getElementById('poolInfo').textContent = tf('{n} passende Fragen · {f} noch nicht gezogen', { n: pool.length, f: fresh });
+      if (animate) { card.classList.remove('is-new'); void card.offsetWidth; card.classList.add('is-new'); }
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      list.innerHTML = '';
+      state.hist.slice(0, 5).forEach(id => {
+        const q = byId(id);
+        if (!q) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = qText(q);
+        b.title = qText(q);
+        b.addEventListener('click', () => showQuestion(id));
+        list.appendChild(b);
+      });
+      document.getElementById('historyEmpty').hidden = list.children.length > 0;
+    }
+
+    // --- 6. LISTE ---
+    function toggleView() { setView(state.view === 'card' ? 'list' : 'card'); }
+    function setView(view) {
+      state.view = view;
+      state.openSlot = null;
+      document.getElementById('cardView').hidden = view !== 'card';
+      document.getElementById('listView').hidden = view !== 'list';
+      document.getElementById('viewToggleLabel').textContent = view === 'card' ? t('Alle Fragen') : t('Zurück zur Karte');
+      if (view === 'list') renderListView(); else renderSentence();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function handleSearch(val) { state.searchQuery = val; renderListView(); }
+    function toggleFavFilter() { state.showFavoritesOnly = !state.showFavoritesOnly; renderListView(); }
+    function setListPhase(p) { state.listPhase = p; renderListView(); }
+
+    function renderListView() {
+      const chips = document.getElementById('listPhaseChips');
+      chips.innerHTML = '';
+      [['all', t('Alle')], ...PHASES].forEach(([v, l]) => chips.appendChild(chip(l, state.listPhase === v, () => setListPhase(v))));
+      document.getElementById('favOnlyBtn').setAttribute('aria-pressed', String(state.showFavoritesOnly));
+      document.getElementById('favCount').textContent = state.favorites.size;
+
+      const needle = state.searchQuery.trim().toLowerCase();
+      const rows = state.questions.filter(q => {
+        if (state.listPhase !== 'all' && q.type !== state.listPhase) return false;
         if (state.showFavoritesOnly && !state.favorites.has(q.id)) return false;
-        if (state.searchQuery.trim() !== '') {
-          const needle = state.searchQuery.toLowerCase();
-          const matchText = q.text.toLowerCase().includes(needle) || (q.en || '').toLowerCase().includes(needle);
-          if (!matchText) return false;
+        if (needle) {
+          const cat = CATEGORIES[q.category] ? (CATEGORIES[q.category].label + ' ' + t(CATEGORIES[q.category].label)) : '';
+          const hay = (q.text + ' ' + (q.en || '') + ' ' + cat).toLowerCase();
+          if (!hay.includes(needle)) return false;
         }
         return true;
       });
+      const total = state.questions.length;
+      document.getElementById('listInfo').textContent = rows.length === total ? tf('{n} Fragen', { n: total }) : tf('{n} von {t} Fragen', { n: rows.length, t: total });
+      document.getElementById('listEmpty').hidden = rows.length > 0;
 
-      const matchCounter = document.getElementById('matchCounter');
-      const cardTotalCount = document.getElementById('cardTotalCount');
-      const favCount = document.getElementById('favCount');
-
-      if (matchCounter) matchCounter.textContent = tf('{n} Fragen aktiv', { n: state.filteredQuestions.length });
-      if (cardTotalCount) cardTotalCount.textContent = String(state.filteredQuestions.length).padStart(2, '0');
-      if (favCount) favCount.textContent = state.favorites.size;
-
-      if (state.currentIndex >= state.filteredQuestions.length) {
-        state.currentIndex = Math.max(0, state.filteredQuestions.length - 1);
-      }
-
-      renderCurrentQuestionCard();
-      renderListView();
-      safeIcons();
-    }
-
-    // --- 4. CARD RENDERING & NAVIGATION ---
-    function renderCurrentQuestionCard() {
-      const promptEl = document.getElementById('cardPrompt');
-      const indexEl = document.getElementById('cardCurrentIndex');
-      const phaseBadge = document.getElementById('cardPhaseBadge');
-      const categoryBadge = document.getElementById('cardCategoryBadge');
-      const depthBadge = document.getElementById('cardDepthBadge');
-      const favIcon = document.getElementById('cardFavIcon');
-      const cardContextNote = document.getElementById('cardContextNote');
-
-      if (state.filteredQuestions.length === 0) {
-        promptEl.textContent = t('Keine Fragen mit dieser Filterkombination gefunden.');
-        promptEl.classList.add('text-agilistic-muted');
-        indexEl.textContent = '00';
-        phaseBadge.textContent = '–';
-        categoryBadge.textContent = '–';
-        depthBadge.textContent = '–';
-        cardContextNote.textContent = t('Tipp: Setze links einzelne Filter zurück, um wieder Fragen einzublenden.');
-        return;
-      }
-
-      promptEl.classList.remove('text-agilistic-muted');
-      const q = state.filteredQuestions[state.currentIndex];
-      promptEl.textContent = quote(qText(q));
-      indexEl.textContent = String(state.currentIndex + 1).padStart(2, '0');
-
-      phaseBadge.textContent = q.type === 'checkin' ? 'Check-in' : 'Check-out';
-      if (q.type === 'checkin') {
-        phaseBadge.className = 'text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-agilistic-accentSoft text-agilistic-accent dark:bg-agilistic-accent/20 border border-agilistic-accent/20';
-      } else {
-        phaseBadge.className = 'text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-teal-50 text-teal-800 dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200 dark:border-teal-800';
-      }
-
-      const cat = CATEGORIES[q.category] || { label: q.category };
-      categoryBadge.textContent = t(cat.label);
-
-      const depthLabels = { 1: 'Stufe 01 · Locker', 2: 'Stufe 02 · Persönlich', 3: 'Stufe 03 · Tiefgang' };
-      const depthColors = {
-        1: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
-        2: 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
-        3: 'bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
-      };
-      depthBadge.textContent = t(depthLabels[q.depth] || 'Stufe 01 · Locker');
-      depthBadge.className = `text-xs font-mono px-2.5 py-1 rounded-full ${depthColors[q.depth] || ''}`;
-
-      if (state.favorites.has(q.id)) {
-        favIcon.setAttribute('class', 'w-5 h-5 fill-agilistic-accent text-agilistic-accent');
-      } else {
-        favIcon.setAttribute('class', 'w-5 h-5 text-agilistic-muted');
-      }
-
-      if (q.context && q.context !== 'all') {
-        const contextNames = {
-          daily: 'Praxis-Kontext: Empfohlen für Daily Standup / Kurz-Check',
-          retro: 'Praxis-Kontext: Ideal für Retrospektiven & Systemisches Coaching',
-          kickoff: 'Praxis-Kontext: Ideal für Projekt-Kickoffs & Klärungs-Workshops',
-          teamevent: 'Praxis-Kontext: Perfekt für Team-Offsites & Vertrauensaufbau',
-          friday: 'Praxis-Kontext: Ideal für Freitag / Wochenabschluss'
-        };
-        cardContextNote.textContent = t(contextNames[q.context] || '');
-      } else {
-        cardContextNote.textContent = t('Praxis-Kontext: Universell einsetzbar (Framework-unabhängig)');
-      }
-    }
-
-    function nextQuestion() {
-      if (state.filteredQuestions.length === 0) return;
-      state.currentIndex = (state.currentIndex + 1) % state.filteredQuestions.length;
-      animateCardPop();
-      renderCurrentQuestionCard();
-    }
-
-    function prevQuestion() {
-      if (state.filteredQuestions.length === 0) return;
-      state.currentIndex = (state.currentIndex - 1 + state.filteredQuestions.length) % state.filteredQuestions.length;
-      animateCardPop();
-      renderCurrentQuestionCard();
-    }
-
-    function shuffleQuestion() {
-      if (state.filteredQuestions.length <= 1) return;
-      let newIdx;
-      do {
-        newIdx = Math.floor(Math.random() * state.filteredQuestions.length);
-      } while (newIdx === state.currentIndex);
-      state.currentIndex = newIdx;
-      animateCardPop();
-      renderCurrentQuestionCard();
-    }
-
-    function animateCardPop() {
-      const card = document.getElementById('questionCard');
-      card.classList.remove('animate-pop');
-      void card.offsetWidth;
-      card.classList.add('animate-pop');
-    }
-
-    // --- 5. FILTER CONTROLS ---
-    function setTypeFilter(type) {
-      state.activeType = type;
-      const bAll = document.getElementById('btnTypeAll');
-      const bIn = document.getElementById('btnTypeCheckin');
-      const bOut = document.getElementById('btnTypeCheckout');
-
-      [bAll, bIn, bOut].forEach(b => {
-        b.className = 'py-2 rounded-lg transition text-agilistic-muted dark:text-zinc-400';
-      });
-
-      const activeClass = 'py-2 rounded-lg transition bg-white dark:bg-zinc-800 text-agilistic-ink dark:text-white shadow-sm';
-      if (type === 'all') bAll.className = activeClass;
-      if (type === 'checkin') bIn.className = activeClass;
-      if (type === 'checkout') bOut.className = activeClass;
-
-      applyFilters();
-    }
-
-    function setDepthFilter(depth) {
-      state.activeDepth = depth;
-      const label = document.getElementById('depthLabel');
-      const b1 = document.getElementById('depthBtn1');
-      const b2 = document.getElementById('depthBtn2');
-      const b3 = document.getElementById('depthBtn3');
-
-      [b1, b2, b3].forEach(b => b.classList.remove('ring-2', 'ring-agilistic-accent', 'bg-agilistic-accentSoft/40', 'dark:bg-zinc-800'));
-
-      if (depth === 0) {
-        label.textContent = t('Alle Stufen');
-      } else {
-        label.textContent = tf('Stufe 0{n} aktiv', { n: depth });
-        const btn = depth === 1 ? b1 : depth === 2 ? b2 : b3;
-        btn.classList.add('ring-2', 'ring-agilistic-accent', 'bg-agilistic-accentSoft/40', 'dark:bg-zinc-800');
-      }
-
-      applyFilters();
-    }
-
-    function toggleCategory(catKey) {
-      if (state.selectedCategories.has(catKey)) {
-        if (state.selectedCategories.size > 1) {
-          state.selectedCategories.delete(catKey);
-        } else {
-          showToast(t('Mindestens eine Kategorie muss aktiv bleiben.'));
-          return;
-        }
-      } else {
-        state.selectedCategories.add(catKey);
-      }
-      renderCategoryPills();
-      applyFilters();
-    }
-
-    function renderCategoryPills() {
-      const container = document.getElementById('categoryContainer');
-      container.innerHTML = '';
-
-      Object.entries(CATEGORIES).forEach(([key, info]) => {
-        const isActive = state.selectedCategories.has(key);
-        const pill = document.createElement('button');
-        pill.onclick = () => toggleCategory(key);
-        pill.className = `px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition border ${
-          isActive
-            ? 'bg-agilistic-ink dark:bg-white text-white dark:text-zinc-900 border-agilistic-ink dark:border-white shadow-sm'
-            : 'bg-agilistic-bg dark:bg-zinc-950 text-agilistic-muted dark:text-zinc-400 border-agilistic-border dark:border-zinc-800 hover:border-agilistic-ink'
-        }`;
-
-        pill.innerHTML = `<i data-lucide="${info.icon}" class="w-3.5 h-3.5 ${isActive ? 'text-agilistic-accent' : ''}"></i> ${t(info.label)}`;
-        container.appendChild(pill);
-      });
-      safeIcons();
-    }
-
-    function setContextFilter(val) {
-      state.activeContext = val;
-      applyFilters();
-    }
-
-    function resetFilters() {
-      state.activeDepth = 0;
-      state.selectedCategories = new Set(Object.keys(CATEGORIES));
-      state.activeContext = 'all';
-      state.searchQuery = '';
-      state.showFavoritesOnly = false;
-      document.getElementById('contextSelect').value = 'all';
-      document.getElementById('searchInput').value = '';
-
-      // Merklisten-Button optisch mit zurücksetzen (blieb vorher aktiv stehen)
-      document.getElementById('favOnlyBtn')
-        .classList.remove('bg-agilistic-accentSoft', 'text-agilistic-accent', 'border-agilistic-accent');
-
-      setTypeFilter('checkin');
-      setDepthFilter(0);
-      renderCategoryPills();
-      applyFilters();
-      showToast(t('Filter auf Standard zurückgesetzt'));
-    }
-
-    // --- 6. FAVORITES & LIST VIEW ---
-    function toggleCurrentFavorite() {
-      if (state.filteredQuestions.length === 0) return;
-      const q = state.filteredQuestions[state.currentIndex];
-      toggleFavoriteId(q.id);
-    }
-
-    function toggleFavoriteId(id) {
-      if (state.favorites.has(id)) {
-        state.favorites.delete(id);
-        showToast(t('Aus Merkliste entfernt'));
-      } else {
-        state.favorites.add(id);
-        showToast(t('Zur Merkliste hinzugefügt'));
-      }
-      saveFavorites();
-      renderCurrentQuestionCard();
-      renderListView();
-      safeIcons();
-    }
-
-    function toggleFavFilter() {
-      state.showFavoritesOnly = !state.showFavoritesOnly;
-      const btn = document.getElementById('favOnlyBtn');
-      if (state.showFavoritesOnly) {
-        btn.classList.add('bg-agilistic-accentSoft', 'text-agilistic-accent', 'border-agilistic-accent');
-      } else {
-        btn.classList.remove('bg-agilistic-accentSoft', 'text-agilistic-accent', 'border-agilistic-accent');
-      }
-      applyFilters();
-    }
-
-    function handleSearch(val) {
-      state.searchQuery = val;
-      applyFilters();
-    }
-
-    function renderListView() {
       const container = document.getElementById('questionsListContainer');
-      if (!container) return;
       container.innerHTML = '';
-
-      if (state.filteredQuestions.length === 0) {
-        container.innerHTML = `<div class="py-12 text-center text-agilistic-muted text-xs">${t('Keine passenden Fragen gefunden.')}</div>`;
-        return;
-      }
-
-      state.filteredQuestions.forEach((q, idx) => {
+      const frag = document.createDocumentFragment();
+      rows.forEach(q => {
         const isFav = state.favorites.has(q.id);
-        const item = document.createElement('div');
-        item.className = 'py-4 px-3 flex items-center justify-between gap-3 hover:bg-agilistic-bg dark:hover:bg-zinc-800/50 rounded-xl transition group';
-
-        // Gerüst ohne Fragetext — der Text wird unten per textContent gesetzt,
-        // damit eigene Fragen mit <, > oder Anführungszeichen das Layout nicht zerlegen.
-        item.innerHTML = `
-          <div class="flex-1 cursor-pointer" data-select>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${q.type === 'checkin' ? 'bg-agilistic-accentSoft text-agilistic-accent' : 'bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300'}">
-                ${q.type === 'checkin' ? 'Check-in' : 'Check-out'}
-              </span>
-              <span class="text-[11px] font-mono text-agilistic-muted" data-meta></span>
-            </div>
-            <p class="font-editorial text-xl text-agilistic-ink dark:text-zinc-100 group-hover:text-agilistic-accent transition leading-snug" data-text></p>
+        const row = document.createElement('div');
+        row.className = 'cg-row';
+        // Gerüst ohne Fragetext — Text per textContent, damit eigene Fragen mit <, > oder Anführungszeichen nichts zerlegen
+        row.innerHTML = `
+          <div class="cg-row-body">
+            <p class="cg-row-text" data-text></p>
+            <p class="cg-row-meta">
+              <span class="cg-card-phase">${q.type === 'checkin' ? 'Check-in' : 'Check-out'}</span>
+              <span aria-hidden="true">·</span><span data-cat></span>
+              <span aria-hidden="true">·</span>
+              <span class="cg-depth"><span class="cg-dots" aria-hidden="true"><i class="${q.depth >= 1 ? 'on' : ''}"></i><i class="${q.depth >= 2 ? 'on' : ''}"></i><i class="${q.depth >= 3 ? 'on' : ''}"></i></span><span data-depth></span></span>
+              <span aria-hidden="true">·</span><span data-ctx></span>
+            </p>
           </div>
-          <div class="flex items-center gap-1">
-            <button data-fav class="p-2 text-agilistic-muted hover:text-agilistic-accent rounded-lg transition" title="${t('Merken')}" aria-label="${t('Frage merken')}">
-              <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-agilistic-accent text-agilistic-accent' : ''}"></i>
-            </button>
-            <button data-copy class="p-2 text-agilistic-muted hover:text-agilistic-ink dark:hover:text-white rounded-lg transition" title="${t('Kopieren')}" aria-label="${t('Frage kopieren')}">
-              <i data-lucide="copy" class="w-4 h-4"></i>
-            </button>
-          </div>
-        `;
-
-        const catLabel = (CATEGORIES[q.category] && CATEGORIES[q.category].label) || q.category;
-        item.querySelector('[data-meta]').textContent = `${t(catLabel)} · ${t('Stufe')} 0${q.depth}`;
-        item.querySelector('[data-text]').textContent = quote(qText(q));
-        item.querySelector('[data-select]').addEventListener('click', () => selectQuestionFromList(idx));
-        item.querySelector('[data-fav]').addEventListener('click', () => toggleFavoriteId(q.id));
-        item.querySelector('[data-copy]').addEventListener('click', () => copySpecificText(qText(q)));
-
-        container.appendChild(item);
+          <button type="button" class="cg-icon-btn cg-icon-btn--ghost" data-fav aria-pressed="${isFav}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>
+          </button>
+          <button type="button" class="cg-icon-btn cg-icon-btn--ghost" data-copy>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button type="button" class="cg-row-use" data-use></button>`;
+        row.querySelector('[data-text]').textContent = qText(q);
+        row.querySelector('[data-cat]').textContent = t((CATEGORIES[q.category] || { label: q.category }).label);
+        row.querySelector('[data-depth]').textContent = t(DEPTH_NAMES[q.depth] || DEPTH_NAMES[1]);
+        const ctx = CONTEXTS.find(c => c[0] === (q.context || 'all'));
+        row.querySelector('[data-ctx]').textContent = String(q.id).startsWith('cust-') ? t('Eigene Frage') : t(ctx ? ctx[2] : q.context);
+        const favBtn = row.querySelector('[data-fav]');
+        favBtn.setAttribute('aria-label', t('Frage merken')); favBtn.title = t('Merken');
+        favBtn.addEventListener('click', () => toggleFavoriteId(q.id));
+        const copyBtn = row.querySelector('[data-copy]');
+        copyBtn.setAttribute('aria-label', t('Frage kopieren')); copyBtn.title = t('Kopieren');
+        copyBtn.addEventListener('click', () => copySpecificText(qText(q)));
+        const use = row.querySelector('[data-use]');
+        use.textContent = t('Auf die Karte');
+        use.addEventListener('click', () => {
+          if (q.type !== state.settings.phase) { state.settings.phase = q.type; state.drawn = []; saveSettings(); }
+          setView('card');
+          showQuestion(q.id);
+        });
+        frag.appendChild(row);
       });
-      safeIcons();
+      container.appendChild(frag);
     }
 
-    function selectQuestionFromList(idx) {
-      state.currentIndex = idx;
-      setViewMode('card');
-      renderCurrentQuestionCard();
+    // --- 7. TIMER ---
+    function durationLabel(sec) { return sec < 60 ? tf('{n} Sek.', { n: sec }) : tf('{n} Min.', { n: String(sec / 60).replace('.', LANG === 'en' ? '.' : ',') }); }
+    function cycleDuration() {
+      state.timerTotal = DURATIONS[(DURATIONS.indexOf(state.timerTotal) + 1) % DURATIONS.length];
+      try { localStorage.setItem('checkin_timer', String(state.timerTotal)); } catch (e) {}
+      resetTimer();
     }
-
-    function setViewMode(mode) {
-      state.viewMode = mode;
-      const cardSec = document.getElementById('cardViewSection');
-      const listSec = document.getElementById('listViewSection');
-      const cardBtn = document.getElementById('viewCardBtn');
-      const listBtn = document.getElementById('viewListBtn');
-
-      if (mode === 'card') {
-        cardSec.classList.remove('hidden');
-        listSec.classList.add('hidden');
-        cardBtn.className = 'px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-white dark:bg-zinc-800 shadow-sm text-agilistic-ink dark:text-white';
-        listBtn.className = 'px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 text-agilistic-muted dark:text-zinc-400 hover:text-agilistic-ink';
-      } else {
-        cardSec.classList.add('hidden');
-        listSec.classList.remove('hidden');
-        listSec.classList.add('flex');
-        listBtn.className = 'px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-white dark:bg-zinc-800 shadow-sm text-agilistic-ink dark:text-white';
-        cardBtn.className = 'px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 text-agilistic-muted dark:text-zinc-400 hover:text-agilistic-ink';
+    function toggleTimer() { state.isTimerRunning ? pauseTimer() : startTimer(); }
+    function startTimer() {
+      if (!current()) return;
+      if (state.timerLeft <= 0) state.timerLeft = state.timerTotal;
+      state.isTimerRunning = true;
+      state.timerEnd = Date.now() + state.timerLeft * 1000;
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(tickTimer, 250);
+      renderTimer();
+    }
+    function tickTimer() {
+      state.timerLeft = Math.max(0, (state.timerEnd - Date.now()) / 1000);
+      if (state.timerLeft <= 0) {
+        pauseTimer();
+        playChime();
+        showToast(t('Timebox abgelaufen — nächste Person!'));
       }
-      safeIcons();
+      renderTimer();
+    }
+    function pauseTimer() { state.isTimerRunning = false; clearInterval(state.timerInterval); renderTimer(); }
+    function resetTimer() { state.isTimerRunning = false; clearInterval(state.timerInterval); state.timerLeft = state.timerTotal; renderTimer(); }
+    function renderTimer() {
+      const left = Math.ceil(state.timerLeft);
+      const mmss = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+      const btn = document.getElementById('timerBtn');
+      let label;
+      if (state.isTimerRunning) label = `${t('Pause')} · ${mmss}`;
+      else if (state.timerLeft <= 0) label = t('Zeit um · neu starten');
+      else if (state.timerLeft < state.timerTotal) label = `${t('Weiter')} · ${mmss}`;
+      else label = t('Runde starten');
+      document.getElementById('timerLabel').textContent = label;
+      btn.classList.toggle('is-running', state.isTimerRunning);
+      btn.classList.toggle('is-done', !state.isTimerRunning && state.timerLeft <= 0);
+      document.getElementById('timerDur').textContent = durationLabel(state.timerTotal);
+      document.getElementById('timerPer').textContent = t('pro Person');
+      const pct = Math.min(100, (1 - state.timerLeft / state.timerTotal) * 100);
+      document.getElementById('timerBar').style.width = pct + '%';
     }
 
-    // --- 7. AUDIO CHIME & SPEECH SYNTHESIS ---
     function playChime() {
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = audioCtx.createOscillator();
         const gainNode = audioCtx.createGain();
-
         osc.type = 'sine';
         osc.frequency.setValueAtTime(528, audioCtx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(792, audioCtx.currentTime + 0.35);
-
         gainNode.gain.setValueAtTime(0.18, audioCtx.currentTime);
         gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.7);
-
         osc.connect(gainNode);
         gainNode.connect(audioCtx.destination);
-
         osc.start();
         osc.stop(audioCtx.currentTime + 0.75);
       } catch (e) {}
     }
 
+    // --- 8. MERKLISTE, KOPIEREN, VORLESEN ---
+    function toggleCurrentFavorite() { const q = current(); if (q) toggleFavoriteId(q.id); }
+    function toggleFavoriteId(id) {
+      if (state.favorites.has(id)) { state.favorites.delete(id); showToast(t('Aus Merkliste entfernt')); }
+      else { state.favorites.add(id); showToast(t('Zur Merkliste hinzugefügt')); }
+      saveFavorites();
+      renderCard(false);
+      if (state.view === 'list') renderListView();
+    }
+
     function speakCurrentQuestion() {
-      if (!('speechSynthesis' in window)) {
-        showToast(t('Sprachausgabe im Browser nicht verfügbar.'));
-        return;
-      }
-      if (state.filteredQuestions.length === 0) return;
-      const text = qText(state.filteredQuestions[state.currentIndex]);
-
+      if (!('speechSynthesis' in window)) { showToast(t('Sprachausgabe im Browser nicht verfügbar.')); return; }
+      const q = current();
+      if (!q) return;
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = LANG === 'en' ? 'en-GB' : 'de-CH';
-      utterance.rate = 0.95;
-      window.speechSynthesis.speak(utterance);
+      const u = new SpeechSynthesisUtterance(qText(q));
+      u.lang = LANG === 'en' ? 'en-GB' : 'de-CH';
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
     }
 
-    // --- 8. FACILITATOR TIMER ---
-    function updateTimerDuration(seconds) {
-      state.timerTotal = parseInt(seconds, 10);
-      resetTimer();
-    }
-
-    function toggleTimer() {
-      if (state.isTimerRunning) {
-        pauseTimer();
-      } else {
-        startTimer();
-      }
-    }
-
-    function startTimer() {
-      // Abgelaufenen Timer beim Start neu aufziehen, statt sofort wieder zu klingeln
-      if (state.timerSeconds <= 0) state.timerSeconds = state.timerTotal;
-      state.isTimerRunning = true;
-      const disp = document.getElementById('timerDisplay');
-      if (disp) disp.classList.add('text-agilistic-accent');
-
-      state.timerInterval = setInterval(() => {
-        if (state.timerSeconds > 0) {
-          state.timerSeconds--;
-          updateTimerDisplay();
-        } else {
-          pauseTimer();
-          playChime();
-          showToast(t('Timebox abgelaufen — nächste Person!'));
-        }
-      }, 1000);
-    }
-
-    function pauseTimer() {
-      state.isTimerRunning = false;
-      clearInterval(state.timerInterval);
-      const disp = document.getElementById('timerDisplay');
-      if (disp) disp.classList.remove('text-agilistic-accent');
-    }
-
-    function resetTimer() {
-      pauseTimer();
-      state.timerSeconds = state.timerTotal;
-      updateTimerDisplay();
-    }
-
-    function updateTimerDisplay() {
-      const minutes = Math.floor(state.timerSeconds / 60);
-      const seconds = state.timerSeconds % 60;
-      const str = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-      const disp = document.getElementById('timerDisplay');
-      if (disp) {
-        disp.textContent = str;
-        if (state.timerSeconds <= 10 && state.timerSeconds > 0) {
-          disp.classList.add('text-agilistic-accent', 'animate-pulse');
-        } else {
-          disp.classList.remove('text-agilistic-accent', 'animate-pulse');
-        }
-      }
-    }
-
-    // --- 9. CLIPBOARD & UTILS ---
-    function copyQuestionToClipboard() {
-      if (state.filteredQuestions.length === 0) return;
-      const text = qText(state.filteredQuestions[state.currentIndex]);
-      copySpecificText(text);
-    }
-
+    function copyQuestionToClipboard() { const q = current(); if (q) copySpecificText(qText(q)); }
     async function copySpecificText(text) {
       // Moderne Clipboard-API mit Fallback auf execCommand (ältere Browser / http)
       if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast(t('Frage in Zwischenablage kopiert'));
-          return;
-        } catch (err) { /* Fallback unten */ }
+        try { await navigator.clipboard.writeText(text); showToast(t('Frage in Zwischenablage kopiert')); return; } catch (err) {}
       }
-      const tempInput = document.createElement('textarea');
-      tempInput.value = text;
-      tempInput.setAttribute('readonly', '');
-      tempInput.style.position = 'fixed';
-      tempInput.style.opacity = '0';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast(t('Frage in Zwischenablage kopiert'));
-      } catch (err) {
-        showToast(t('Kopieren fehlgeschlagen'));
-      }
-      document.body.removeChild(tempInput);
+      const tmp = document.createElement('textarea');
+      tmp.value = text; tmp.setAttribute('readonly', ''); tmp.style.position = 'fixed'; tmp.style.opacity = '0';
+      document.body.appendChild(tmp); tmp.select();
+      try { document.execCommand('copy'); showToast(t('Frage in Zwischenablage kopiert')); } catch (err) { showToast(t('Kopieren fehlgeschlagen')); }
+      document.body.removeChild(tmp);
     }
 
+    let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
-      const text = document.getElementById('toastMessage');
-      text.textContent = msg;
+      document.getElementById('toastMessage').textContent = msg;
       toast.classList.remove('translate-y-20', 'opacity-0');
       toast.classList.add('translate-y-0', 'opacity-100');
-
-      setTimeout(() => {
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.classList.remove('translate-y-0', 'opacity-100');
         toast.classList.add('translate-y-20', 'opacity-0');
       }, 2500);
     }
 
-    // --- 10. MODAL / CUSTOM QUESTIONS ---
+    // --- 9. EIGENE FRAGEN, VORSCHLÄGE & BACKUP ---
     function openCustomModal(mode) {
       const title = document.getElementById('customModalTitle');
       if (title) title.textContent = t(mode === 'suggest' ? 'Frage vorschlagen' : 'Eigene Moderationsfrage ergänzen');
+      document.getElementById('newType').value = state.settings.phase;
       document.getElementById('customModal').classList.remove('hidden');
       setTimeout(() => document.getElementById('newPrompt').focus(), 50);
     }
-
     function closeCustomModal() {
       document.getElementById('customModal').classList.add('hidden');
       document.getElementById('newPrompt').value = '';
     }
+    function isModalOpen() { return !document.getElementById('customModal').classList.contains('hidden'); }
 
-
-    // --- Fragen vorschlagen (Mail an Agilistic, kein Server noetig) ---
+    // Fragen vorschlagen (Mail an Agilistic, kein Server nötig)
     const SUGGEST_MAIL = 'info@agilistic.ch';
     function suggestQuestion() {
       const text = document.getElementById('newPrompt').value.trim();
@@ -1150,48 +1130,43 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
       try { navigator.clipboard && navigator.clipboard.writeText(`${SUGGEST_MAIL}\n${subject}\n\n${body}`).catch(() => {}); } catch (e) {}
       window.location.href = `mailto:${SUGGEST_MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       showToast(tf('Mail öffnet sich – Text zusätzlich kopiert für {mail}', { mail: SUGGEST_MAIL }));
-      document.getElementById('newPrompt').value = '';
       closeCustomModal();
     }
 
     function saveCustomQuestion() {
       const text = document.getElementById('newPrompt').value.trim();
-      if (!text) {
-        showToast(t('Bitte gib einen Fragetext ein.'));
-        return;
-      }
-
-      const type = document.getElementById('newType').value;
-      const depth = parseInt(document.getElementById('newDepth').value, 10);
-      const category = document.getElementById('newCategory').value;
-
+      if (!text) { showToast(t('Bitte gib einen Fragetext ein.')); return; }
       const newQ = {
         id: 'cust-' + Date.now(),
-        type,
-        depth,
-        category,
+        type: document.getElementById('newType').value,
+        depth: parseInt(document.getElementById('newDepth').value, 10),
+        category: document.getElementById('newCategory').value,
         context: 'all',
         text
       };
-
       state.questions.unshift(newQ);
       saveCustomQuestionsToStorage(newQ);
       closeCustomModal();
       showToast(t('Eigene Frage lokal gespeichert'));
-      applyFilters();
-      state.currentIndex = 0;
-      renderCurrentQuestionCard();
+      // Frage direkt zeigen; Satz so anpassen, dass sie auch im Pool ist
+      const s = state.settings;
+      if (s.phase !== newQ.type) s.phase = newQ.type;
+      if (s.depth < newQ.depth) s.depth = newQ.depth;
+      if (!s.cats.includes(newQ.category)) s.cats = CAT_KEYS.filter(k => s.cats.includes(k) || k === newQ.category);
+      saveSettings();
+      if (state.view !== 'card') setView('card');
+      renderSentence();
+      showQuestion(newQ.id);
     }
 
     function exportData() {
       try {
-        const savedCustom = localStorage.getItem('custom_checkin_questions');
-        const customQuestions = savedCustom ? JSON.parse(savedCustom) : [];
+        const saved = localStorage.getItem('custom_checkin_questions');
         const backupObj = {
           source: 'Agilistic Check-in Generator (agilistic.ch)',
           exportedAt: new Date().toISOString(),
           favorites: [...state.favorites],
-          customQuestions: customQuestions,
+          customQuestions: saved ? JSON.parse(saved) : [],
           totalBuiltInQuestions: DEFAULT_QUESTIONS.length
         };
         const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
@@ -1199,46 +1174,27 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
         const a = document.createElement('a');
         a.href = url;
         a.download = `agilistic-checkin-backup-${new Date().toISOString().slice(0, 10)}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
         URL.revokeObjectURL(url);
         showToast(t('JSON-Backup heruntergeladen'));
-      } catch (e) {
-        showToast(t('Export fehlgeschlagen'));
-      }
+      } catch (e) { showToast(t('Export fehlgeschlagen')); }
     }
 
     function importData(input) {
       const file = input.files && input.files[0];
       input.value = '';           // damit dieselbe Datei erneut gewählt werden kann
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = () => {
         let data;
-        try {
-          data = JSON.parse(reader.result);
-        } catch (e) {
-          showToast(t('Datei ist kein gültiges JSON'));
-          return;
-        }
-        if (!data || typeof data !== 'object') {
-          showToast(t('Backup-Datei nicht lesbar'));
-          return;
-        }
-
+        try { data = JSON.parse(reader.result); } catch (e) { showToast(t('Datei ist kein gültiges JSON')); return; }
+        if (!data || typeof data !== 'object') { showToast(t('Backup-Datei nicht lesbar')); return; }
         let neueFragen = 0, neueFavoriten = 0;
-
         // Eigene Fragen zusammenführen (vorhandene IDs werden nicht doppelt angelegt)
         if (Array.isArray(data.customQuestions)) {
           let bestand = [];
-          try {
-            const saved = localStorage.getItem('custom_checkin_questions');
-            bestand = saved ? JSON.parse(saved) : [];
-          } catch (e) {}
+          try { const saved = localStorage.getItem('custom_checkin_questions'); bestand = saved ? JSON.parse(saved) : []; } catch (e) {}
           const bekannt = new Set([...state.questions.map(q => q.id), ...bestand.map(q => q.id)]);
-
           data.customQuestions.forEach(q => {
             if (!q || typeof q.text !== 'string' || !q.text.trim()) return;
             const sauber = {
@@ -1255,106 +1211,125 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
             state.questions.unshift(sauber);
             neueFragen++;
           });
-          try {
-            localStorage.setItem('custom_checkin_questions', JSON.stringify(bestand));
-          } catch (e) {}
+          try { localStorage.setItem('custom_checkin_questions', JSON.stringify(bestand)); } catch (e) {}
         }
-
         // Favoriten ergänzen, nicht ersetzen
         if (Array.isArray(data.favorites)) {
-          data.favorites.forEach(id => {
-            if (typeof id === 'string' && !state.favorites.has(id)) {
-              state.favorites.add(id);
-              neueFavoriten++;
-            }
-          });
+          data.favorites.forEach(id => { if (typeof id === 'string' && !state.favorites.has(id)) { state.favorites.add(id); neueFavoriten++; } });
           saveFavorites();
         }
-
-        applyFilters();
-        if (neueFragen === 0 && neueFavoriten === 0) {
-          showToast(t('Nichts Neues im Backup gefunden'));
-        } else {
-          showToast(tf('Importiert: {q} Frage(n), {f} Favorit(en)', { q: neueFragen, f: neueFavoriten }));
-        }
+        renderAll();
+        if (neueFragen === 0 && neueFavoriten === 0) showToast(t('Nichts Neues im Backup gefunden'));
+        else showToast(tf('Importiert: {q} Frage(n), {f} Favorit(en)', { q: neueFragen, f: neueFavoriten }));
       };
       reader.onerror = () => showToast(t('Datei konnte nicht gelesen werden'));
       reader.readAsText(file);
     }
 
-    function togglePresentationMode() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {
-          showToast(t('Vollbild vom Browser blockiert'));
-        });
-      } else if (document.exitFullscreen) {
-        document.exitFullscreen();
-      }
+    // --- 10. MENÜ, THEME, VOLLBILD ---
+    function toggleMenu(e) {
+      if (e) e.stopPropagation();
+      const m = document.getElementById('moreMenu');
+      const open = m.hidden;
+      m.hidden = !open;
+      document.getElementById('menuBtn').setAttribute('aria-expanded', String(open));
+      if (open) { const b = m.querySelector('button'); if (b) b.focus(); }
     }
-
-    document.addEventListener('fullscreenchange', () => {
-      const btn = document.getElementById('presentationIcon');
-      if (btn) {
-        btn.setAttribute('data-lucide', document.fullscreenElement ? 'minimize' : 'maximize');
-        safeIcons();
-      }
-    });
+    function closeMenu() {
+      const m = document.getElementById('moreMenu');
+      if (m.hidden) return false;
+      m.hidden = true;
+      document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
+      return true;
+    }
+    document.addEventListener('click', e => { if (!e.target.closest('.cg-menu-wrap')) closeMenu(); });
 
     function applyThemeIcon() {
       const isDark = document.documentElement.classList.contains('dark');
-      const icon = document.getElementById('themeIcon');
-      if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-      safeIcons();
+      document.getElementById('themeIconMoon').hidden = isDark;
+      document.getElementById('themeIconSun').hidden = !isDark;
     }
-
     function toggleDarkMode() {
       const isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('agilistic_theme', isDark ? 'dark' : 'light'); } catch (e) {}
       applyThemeIcon();
     }
-
     function initTheme() {
       let pref = null;
       try { pref = localStorage.getItem('agilistic_theme'); } catch (e) {}
-      // Immer hell starten wie der Rest der Website; dunkel nur nach bewusster Wahl (Mond-Symbol)
-      if (pref === 'dark') {
-        document.documentElement.classList.add('dark');
-      }
+      // Immer hell starten wie der Rest der Website; dunkel nur nach bewusster Wahl
+      if (pref === 'dark') document.documentElement.classList.add('dark');
       applyThemeIcon();
     }
 
+    // Präsentationsmodus: Vollbild, nur Karte und Bedienung, dunkel
+    function togglePresentationMode() {
+      if (state.view !== 'card') setView('card');
+      if (!document.fullscreenElement) {
+        document.documentElement.classList.add('cg-presenting');
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => { showToast(t('Vollbild vom Browser blockiert')); });
+        }
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else {
+        document.documentElement.classList.remove('cg-presenting');
+      }
+    }
+    document.addEventListener('fullscreenchange', () => {
+      document.documentElement.classList.toggle('cg-presenting', !!document.fullscreenElement);
+    });
+
+    function renderAll() {
+      renderSentence();
+      renderCard(false);
+      renderHistory();
+      renderTimer();
+      if (state.view === 'list') renderListView();
+      document.getElementById('viewToggleLabel').textContent = state.view === 'card' ? t('Alle Fragen') : t('Zurück zur Karte');
+    }
+
+    // --- 11. TASTATUR & START ---
     window.addEventListener('keydown', (e) => {
-      // Escape soll auch aus einem Eingabefeld heraus das Modal schliessen
-      if (e.code === 'Escape' && !document.getElementById('customModal').classList.contains('hidden')) {
-        closeCustomModal();
+      if (e.key === 'Escape') {
+        if (isModalOpen()) { closeCustomModal(); return; }
+        if (closeMenu()) { document.getElementById('menuBtn').focus(); return; }
+        if (state.openSlot) { closeSlot(); return; }
+        if (document.documentElement.classList.contains('cg-presenting') && !document.fullscreenElement) document.documentElement.classList.remove('cg-presenting');
         return;
       }
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
-
-      if (e.code === 'Escape') {
-        closeCustomModal();
-        return;
-      }
-
+      if (isModalOpen() || e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+      if (state.view !== 'card') return;
       if (e.code === 'Space') {
+        // Leertaste zieht immer eine neue Frage – auch wenn gerade ein Button den Fokus hat
         e.preventDefault();
-        shuffleQuestion();
+        state.openSlot = null; renderSentence();
+        drawQuestion();
       } else if (e.code === 'ArrowRight') {
-        nextQuestion();
+        e.preventDefault(); stepForward();
       } else if (e.code === 'ArrowLeft') {
-        prevQuestion();
+        e.preventDefault(); stepBack();
+      } else if (e.key === 't' || e.key === 'T') {
+        e.preventDefault(); toggleTimer();
       }
     });
 
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
-      applyStaticI18n();
       loadSavedData();
-      renderCategoryPills();
-      setTypeFilter('checkin');
-      resetTimer();
+      applyStaticI18n();
+      renderSentence();
+      renderTimer();
+      drawQuestion();
       safeIcons();
     });
+
+    // Lucide wird nur noch für Modal und Toast gebraucht; fehlt das CDN, bleibt alles bedienbar
+    function safeIcons() {
+      try { if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons(); } catch (e) {}
+    }
   </script>
 </body>
 </html>
@@ -1372,11 +1347,19 @@ html.dark .btn-outline-sm { color: #E7E5E0; border-color: rgba(246,243,238,0.2);
               <script src="...?v=..."> unten erhöhen.
   ABLAGE      Neben index.html und blog.html. Bei Umbenennung
               canonical, hreflang und og:url oben anpassen.
-  CSS         Tailwind ist vorkompiliert und inline (kein CDN).
-              Neue Tailwind-Klassen wirken erst nach erneutem Build.
-  EXTERN      Lucide-Icons (cdnjs) und Google Fonts.
+  CSS         Tailwind ist vorkompiliert und inline (kein CDN), wird nur
+              noch von Modal und Toast genutzt. Das Tool selbst (v2,
+              Dez. 2026) nutzt handgeschriebene Klassen cg-* im <head>.
+  EXTERN      Lucide-Icons (cdnjs, nur Modal/Toast) und Google Fonts.
+  BEDIENUNG   Satz-Steuerung: Tonalität (Mehrfachauswahl, ODER), Phase,
+              Anlass (universelle Fragen zählen immer mit), Tiefe als
+              Obergrenze. Ziehen per Shuffle-Bag: keine Wiederholung,
+              bis alle passenden Fragen gezogen sind.
+              Tasten: Leertaste neue Frage, ← → blättern, T Timer, Esc.
   SPRACHE     Deutsch Standard, Englisch via ?lang=en oder Umschalter.
-  DATEN       Favoriten & eigene Fragen nur im localStorage.
+  DATEN       Nur im localStorage: checkin_favorites,
+              custom_checkin_questions, checkin_settings (Satz),
+              checkin_timer, agilistic_lang, agilistic_theme.
   VORSCHLÄGE  «Frage vorschlagen» öffnet eine Mail an info@agilistic.ch.
   ============================================================
 -->
